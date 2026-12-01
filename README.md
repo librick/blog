@@ -8,13 +8,6 @@ pre-commit install
 pre-commit run --all-files
 ```
 
-## Analytics
-Analytics are handled by Plausible.  
-See: https://plausible.io.
-
-I use web analytics for personal use only; I don't sell web analytics data.
-In my experience, if you use an ad blocker such as [uBlock Origin](https://github.com/gorhill/uBlock), the Plausible tracking script will be blocked by default and your activity won't be tracked.
-
 ## Spell Checking
 Spell checking is done using [cspell](https://cspell.org/).  
 The following assumes you have npm installed.
