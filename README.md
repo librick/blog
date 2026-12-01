@@ -8,6 +8,11 @@ pre-commit install
 pre-commit run --all-files
 ```
 
+Build:
+```bash
+./scripts/build
+```
+
 ## Spell Checking
 Spell checking is done using [cspell](https://cspell.org/).  
 The following assumes you have npm installed.

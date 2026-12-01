@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+
+set -euo pipefail
+
+readonly required_commands=(python3 hugo)
+for cmd in "${required_commands[@]}"; do
+  if ! command -v "$cmd" > /dev/null; then
+    printf "missing required command: %s\n" "$cmd" >&2
+    exit 1
+  fi
+done
+
+cd "$(dirname "$0")/.."
+python3 scripts/check-frontmatter.py --file-paths content/posts/*/index.md
+exec hugo "$@"
