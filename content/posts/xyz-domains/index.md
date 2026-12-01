@@ -1,8 +1,8 @@
 ---
-title: Introducing juniperspring.org 
-date: "2024-04-02T00:00:00.000Z"
+title: "Introducing juniperspring.org"
+date: 2024-04-02
 description: "Moving away from .xyz domains and why I still like them"
-tags: ['DNS', 'Domain']
+tags: ["DNS", "Domain"]
 ---
 
 TLDR this blog has a new domain: [juniperspring.org](https://juniperspring.org).

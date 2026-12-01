@@ -1,7 +1,8 @@
 ---
 title: "SSH Comment Injection in OpenWRT"
 date: 2022-09-20
-tags: ['Security', 'SSH', 'OpenWrt', 'Dropbear', 'OpenSSH', 'FIDO', 'Cryptography']
+description: "Stored XSS through SSH public key comments in OpenWrt's LuCI web interface (CVE-2022-41435)"
+tags: ["Security", "SSH", "OpenWrt", "Dropbear", "OpenSSH", "FIDO", "Cryptography"]
 ---
 ![WRT3200ACM router motherboard](linksys_wrt3200acm_board_top_complete.jpg "WRT3200ACM router motherboard")
 

@@ -1,8 +1,8 @@
 ---
-title: Honda Civics and the Evil Valet
-date: "2026-06-13T00:00:00.000Z"
+title: "Honda Civics and the Evil Valet"
+date: 2026-06-13
 description: "Status update, three years later"
-tags: ['Security', 'Cryptography', 'Android', 'Honda', 'Reverse Engineering']
+tags: ["Security", "Cryptography", "Android", "Honda", "Reverse Engineering"]
 ---
 
 Three years ago, I published my initial work to understand and reverse engineer my car, specifically the headunit of my 2021 Honda Civic.[^1]

@@ -1,8 +1,8 @@
 ---
-title: A Love Letter to Open Source Ecology
-date: "2022-05-24T00:00:00.000Z"
+title: "A Love Letter to Open Source Ecology"
+date: 2022-05-24
 description: "Exploring the world of open source and distributive enterprise"
-tags: ['Personal', 'Open Source Ecology']
+tags: ["Personal", "Open Source Ecology"]
 ---
 
 ![Bunk bed and cat](2021-09-ose-hablab-cat-and-bed.jpg "Wikey naps above my bed")

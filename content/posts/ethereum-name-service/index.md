@@ -1,8 +1,8 @@
 ---
-title: Using the Ethereum Name Service
-date: "2023-06-07T00:00:00.000Z"
+title: "Using the Ethereum Name Service"
+date: 2023-06-07
 description: "Support my work"
-tags: ['Security', 'Cryptography', 'ENS', 'DNS', 'Ethereum']
+tags: ["Security", "Cryptography", "ENS", "DNS", "Ethereum"]
 ---
 I've registered `juniperspring.eth` via the Ethereum Name Service (ENS).
 You can view the entry through the ENS web app: https://app.ens.domains/juniperspring.eth.

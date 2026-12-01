@@ -1,7 +1,8 @@
 ---
 title: "SSH Fingerprints, Identicons, and AI Face Generation"
 date: 2023-09-23
-tags: ['Identicon', 'SSH', 'AI', 'DALL-E', 'Fingerprint']
+description: "Telling computers apart by making them look like people"
+tags: ["Identicon", "SSH", "AI", "DALL-E", "Fingerprint"]
 ---
 
 While playing around with SSH and Git, I reflected on how SSH's key fingerprints are essentially an early form of identicon:

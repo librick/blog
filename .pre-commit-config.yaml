@@ -1,0 +1,8 @@
+repos:
+  - repo: local
+    hooks:
+      - id: check-frontmatter
+        name: check-frontmatter
+        entry: scripts/check-frontmatter.py --file-paths
+        language: system
+        files: ^content/posts/[^/]+/index\.md$

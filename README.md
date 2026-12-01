@@ -2,6 +2,12 @@
 Personal blog, written with Hugo.  
 [https://juniperspring.org](https://juniperspring.org)
 
+## Developer Quickstart
+```bash
+pre-commit install
+pre-commit run --all-files
+```
+
 ## Analytics
 Analytics are handled by Plausible.  
 See: https://plausible.io.
