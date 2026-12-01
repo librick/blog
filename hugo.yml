@@ -16,18 +16,6 @@ markup:
     highlight:
         noClasses: false
 
-module:
-    - module.imports:
-        path: 'github.com/divinerites/plausible-hugo'
-    - module.imports:
-        path: 'github.com/adityatelange/hugo-PaperMod'
-
-params.plausible:
-    enable: true
-    domain: 'juniperspring.org'
-    # cspell:disable-next-line
-    gitstar: false
-
 # See: https://github.com/adityatelange/hugo-PaperMod/wiki/Variables#site-variables-under-params
 params:
     author: "Eric McDonald"
