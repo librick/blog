@@ -36,3 +36,8 @@ params:
           url: "https://app.ens.domains/juniperspring.eth"
         - name: "RSS"
           url: "https://juniperspring.org/index.xml"
+        - name: "Contact"
+          url: "/contact/"
+    contact:
+        email: "contact@juniperspring.org"
+        pgp_fingerprint: "18f6d4ce44b6d5c90a2c4bf0c30cc8ea960a3f16"

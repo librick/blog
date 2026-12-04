@@ -1,6 +1,6 @@
 <div class="social-icons" data-nosnippet {{ with .align}}align="{{.}}" {{- end }}>
     {{- range site.Params.socialIcons }}
-    <a href="{{ trim .url " " | safeURL }}" target="_blank" rel="noopener noreferrer me">
+    <a class="link" href="{{ trim .url " " | safeURL }}"{{ if hasPrefix .url "http" }} target="_blank" rel="noopener noreferrer me"{{ end }}>
         {{- .name -}}
     </a>
     {{- end }}

@@ -55,8 +55,7 @@
 	row-gap: 24px;
 }
 
-.social-icons a,
-.link-line a,
+.link,
 .post-toc a {
 	font-family: var(--font-stack);
 	font-weight: 400;
@@ -84,17 +83,14 @@
 	inset: -12px 0;
 }
 
-.social-icons a:hover,
-.social-icons a:focus-visible,
-.link-line a:hover,
-.link-line a:focus-visible,
+.link:hover,
+.link:focus-visible,
 .post-toc a:hover,
 .post-toc a:focus-visible {
 	text-decoration-color: var(--accent);
 }
 
-.social-icons a:focus-visible,
-.link-line a:focus-visible,
+.link:focus-visible,
 .post-toc a:focus-visible {
 	outline-offset: 2px;
 }
@@ -550,5 +546,61 @@ div.bio-cols img#profile {
 	.posts-desktop a:focus-visible span,
 	.posts-desktop a:active span {
 		color: var(--accent);
+	}
+}
+
+.contact {
+	margin-top: var(--gap);
+}
+
+.contact h1 {
+	font-size: 40px;
+}
+
+.contact p {
+	margin-top: 10px;
+	color: var(--secondary);
+	text-wrap: pretty;
+}
+
+.contact dl {
+	display: grid;
+	grid-template-columns: max-content minmax(0, 1fr);
+	align-items: baseline;
+	column-gap: 1.5rem;
+	margin-top: calc(var(--content-gap) + 0.75rem);
+}
+
+.contact dt {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-weight: 400;
+	color: var(--secondary);
+}
+
+.contact dd {
+	margin: 0 0 1rem;
+}
+
+.contact-email,
+.contact-fingerprint {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.9em;
+}
+
+.contact-email {
+	white-space: nowrap;
+}
+
+.contact-fingerprint {
+	display: block;
+}
+
+.contact a[download] {
+	font-size: 0.95em;
+}
+
+@media (max-width: 340px) {
+	.contact dl {
+		grid-template-columns: minmax(0, 1fr);
 	}
 }

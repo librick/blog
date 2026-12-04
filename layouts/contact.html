@@ -1,0 +1,19 @@
+{{- define "main" }}
+<article class="contact">
+  <h1>{{ .Title }}</h1>
+  <p>{{ .Description }}</p>
+  <dl>
+    {{- with site.Params.contact.email }}
+    <dt>Email</dt>
+    <dd><a class="link contact-email" href="mailto:{{ . }}">{{ . }}</a></dd>
+    {{- end }}
+    {{- with site.Params.contact.pgp_fingerprint }}
+    <dt>PGP</dt>
+    <dd>
+      <span class="contact-fingerprint">{{ upper . | replaceRE "(.{4})" "$1 " | strings.TrimSpace }}</span>
+      <a class="link" href="/contact-juniperspring-org.asc" download>Download public key</a>
+    </dd>
+    {{- end }}
+  </dl>
+</article>
+{{- end }}

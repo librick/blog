@@ -12,4 +12,5 @@ done
 
 cd "$(dirname "$0")/.."
 python3 scripts/check-frontmatter.py --file-paths content/posts/*/index.md
+python3 scripts/check-pgp-fingerprint.py --key-path static/contact-juniperspring-org.asc --config-path hugo.yml
 exec hugo "$@"
