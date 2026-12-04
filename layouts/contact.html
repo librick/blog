@@ -5,14 +5,18 @@
   <dl>
     {{- with site.Params.contact.email }}
     <dt>Email</dt>
-    <dd><a class="link contact-email" href="mailto:{{ . }}">{{ . }}</a></dd>
+    <dd><a class="link contact-mono" href="mailto:{{ . }}">{{ . }}</a></dd>
     {{- end }}
     {{- with site.Params.contact.pgp_fingerprint }}
-    <dt>PGP</dt>
+    <dt>Email PGP</dt>
     <dd>
-      <span class="contact-fingerprint">{{ upper . | replaceRE "(.{4})" "$1 " | strings.TrimSpace }}</span>
+      <span class="contact-mono contact-fingerprint">{{ upper . | replaceRE "(.{4})" "$1 " | strings.TrimSpace }}</span>
       <a class="link" href="/contact-juniperspring-org.asc" download>Download public key</a>
     </dd>
+    {{- end }}
+    {{- with site.Params.contact.signal_username }}
+    <dt>Signal</dt>
+    <dd><a class="link contact-mono" href="{{ site.Params.contact.signal_url }}" target="_blank" rel="noopener noreferrer">{{ . }}</a></dd>
     {{- end }}
   </dl>
 </article>

@@ -41,3 +41,5 @@ params:
     contact:
         email: "contact@juniperspring.org"
         pgp_fingerprint: "18f6d4ce44b6d5c90a2c4bf0c30cc8ea960a3f16"
+        signal_username: "ericmcdonald.01"
+        signal_url: "https://signal.me/#eu/HLZmUZ_Xd2v2adyniWCSCf6MllgDugaXNI9sNrbSzTW-fVlhkWBFmLh32lrI_3VM"

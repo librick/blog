@@ -582,25 +582,25 @@ div.bio-cols img#profile {
 	margin: 0 0 1rem;
 }
 
-.contact-email,
-.contact-fingerprint {
+.contact-mono {
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	font-size: 0.9em;
 }
 
-.contact-email {
+a.contact-mono {
 	white-space: nowrap;
 }
 
 .contact-fingerprint {
 	display: block;
+	text-wrap: balance;
 }
 
 .contact a[download] {
 	font-size: 0.95em;
 }
 
-@media (max-width: 340px) {
+@media (max-width: 400px) {
 	.contact dl {
 		grid-template-columns: minmax(0, 1fr);
 	}
