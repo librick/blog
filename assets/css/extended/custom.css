@@ -573,6 +573,7 @@ div.bio-cols img#profile {
 
 .contact dt {
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 16px;
 	font-weight: 400;
 	color: var(--secondary);
 }
