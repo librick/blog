@@ -1,0 +1,8 @@
+{{- if eq .Type "posts" }}
+<hr class="post-end-rule">
+{{- partial "post_topics.html" . }}
+{{- if ne .Params.disableShare true }}
+{{- partial "share_row.html" . }}
+{{- end }}
+{{- partial "more_posts.html" . }}
+{{- end }}

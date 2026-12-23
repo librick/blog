@@ -43,15 +43,7 @@
   </div>
   {{- end }}
 
-  <hr class="post-end-rule">
-
-  {{- partial "post_topics.html" . }}
-
-  {{- if ne .Params.disableShare true }}
-  {{- partial "share_row.html" . }}
-  {{- end }}
-
-  {{- partial "more_posts.html" . }}
+  {{- partial "extend_post_content.html" . }}
 
   <footer class="post-footer">
     {{- if (.Param "ShowPostNavLinks") }}
@@ -67,4 +59,4 @@
   {{- end }}
 </article>
 
-{{- end }}
+{{- end }}{{/* end main */}}
