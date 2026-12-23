@@ -31,7 +31,6 @@
 
 .home-name {
 	grid-area: name;
-	font-family: var(--font-stack);
 	font-size: 22px;
 	font-weight: 700;
 	line-height: calc(28 / 22);
@@ -57,9 +56,6 @@
 
 .link,
 .post-toc a {
-	font-family: var(--font-stack);
-	font-weight: 400;
-	color: var(--primary);
 	text-decoration: underline;
 	text-decoration-color: var(--link-underline);
 	text-underline-offset: 3px;
@@ -111,10 +107,7 @@
 	background: transparent;
 	border: 1px solid var(--control-border);
 	border-radius: 6px;
-	font-family: var(--font-stack);
 	font-size: 15px;
-	color: var(--primary);
-	cursor: pointer;
 	transition: border-color 120ms ease, color 120ms ease;
 }
 
@@ -182,7 +175,6 @@
 }
 
 .post-end-rule {
-	height: 0;
 	margin: 48px 0 32px;
 	border: 0;
 	border-top: 1px solid var(--border);
@@ -215,7 +207,6 @@
 	padding: 12px 0;
 	margin: -12px 0;
 	list-style: none;
-	cursor: pointer;
 }
 
 .post-toc summary::-webkit-details-marker {
@@ -224,7 +215,6 @@
 
 .post-toc summary svg {
 	flex: none;
-	width: 14px;
 	height: 14px;
 	color: var(--secondary);
 	transition: transform 120ms ease;
@@ -248,7 +238,6 @@
 
 .post-toc ul {
 	margin: 0;
-	padding: 0;
 	list-style: none;
 }
 
@@ -374,9 +363,7 @@ article.post-entry:has(.entry-link:focus-visible) header h2 {
 	}
 }
 
-article.first-entry.home-info {
-	padding: 0;
-	margin: var(--gap) 0 calc(var(--gap) * 2);
+.home-info {
 	min-height: auto;
 }
 
@@ -468,10 +455,6 @@ div.bio-cols img#profile {
 	background: var(--accent-tint);
 }
 
-.menu .active {
-	color: var(--accent);
-}
-
 .logo {
 	flex: 1;
 }
@@ -529,8 +512,6 @@ div.bio-cols img#profile {
 
 	.posts-desktop span {
 		font-size: 17px;
-		font-weight: 400;
-		color: var(--primary);
 		transition: color 120ms ease;
 	}
 
@@ -574,7 +555,6 @@ div.bio-cols img#profile {
 .contact dt {
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 	font-size: 16px;
-	font-weight: 400;
 	color: var(--secondary);
 }
 
