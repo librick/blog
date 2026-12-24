@@ -1,5 +1,5 @@
 ---
-title: "Bi-Directional Authentication with TOTP"
+title: "Bidirectional Authentication with TOTP"
 date: 2023-01-21
 description: "Authentication is a two-way street"
 tags: ["MFA", "Security", "TOTP", "Cryptography"]

@@ -1,5 +1,5 @@
 ---
-title: "SSH Comment Injection in OpenWRT"
+title: "SSH Comment Injection in OpenWrt"
 date: 2022-09-20
 description: "Stored XSS through SSH public key comments in OpenWrt's LuCI web interface (CVE-2022-41435)"
 tags: ["Security", "SSH", "OpenWrt", "Dropbear", "OpenSSH", "FIDO", "Cryptography"]

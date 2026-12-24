@@ -1,5 +1,5 @@
 ---
-title: "Locked out of Keybase"
+title: "Locked Out of Keybase"
 date: 2022-10-27
 description: "How I locked myself out"
 tags: ["Personal", "Security", "Cryptography"]
