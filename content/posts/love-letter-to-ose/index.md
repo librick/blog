@@ -98,7 +98,7 @@ One of the tenets of Open Source Ecology is lifetime design. Metal wheels preven
 
 #### LifeTrac PowerCube
 
-I remember reading about the Lifetrac before OSE and wondering about one of its more peculiar components, a modular power supply called the [PowerCube](https://wiki.opensourceecology.org/wiki/Power_Cube).
+I remember reading about the LifeTrac before OSE and wondering about one of its more peculiar components, a modular power supply called the [PowerCube](https://wiki.opensourceecology.org/wiki/Power_Cube).
 It's essentially a conventional engine hooked up to a hydraulic pump, all contained within a steel frame.
 
 ![PowerCube](2021-09-ose-powercube.jpg "PowerCube from a preexisting tractor. The steel tube frame was used for prototyping; our build utilized a simpler rebar frame.")
@@ -154,4 +154,4 @@ Thank you to everyone at OSE who made it a great September!
 - [OSE Wiki: 3D Printer](https://wiki.opensourceecology.org/wiki/3D_Printer)
 - [OSE Wiki: Universal CNC Axis](https://wiki.opensourceecology.org/wiki/Universal_CNC_Axis)
 - [OSE Wiki: D3D](https://wiki.opensourceecology.org/wiki/D3D)
-- [OSE Wiki: Lifetrac](https://wiki.opensourceecology.org/wiki/Lifetrac)
+- [OSE Wiki: LifeTrac](https://wiki.opensourceecology.org/wiki/Lifetrac)
