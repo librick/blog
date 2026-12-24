@@ -5,7 +5,7 @@ description: "Moving away from .xyz domains and why I still like them"
 tags: ["DNS", "Domain"]
 ---
 
-TLDR this blog has a new domain: [juniperspring.org](https://juniperspring.org).
+TLDR this blog has a new domain: [juniperspring.org]({{< ref "/" >}}).
 The existing domain ([juniperspring.xyz](https://juniperspring.xyz)) is still supported 
 but I'm moving away from .xyz domains because .xyz domains tend to get flagged or blocked as spam.
 
@@ -33,5 +33,5 @@ there are corners of the internet in which individuals can have blogs, galleries
 and experimental/throwaway sites with simple domain names.
 
 Here's hoping the world changes and TLDs are made equal.
-Until that day comes, long live [juniperspring.org](https://juniperspring.org). 🌱
+Until that day comes, long live [juniperspring.org]({{< ref "/" >}}). 🌱
 
