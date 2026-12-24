@@ -2,7 +2,8 @@
     font-family: 'Averia Libre';
     font-style:  normal;
     font-weight: 400;
-    src: url('/fonts/AveriaLibre-Regular.ttf') format('truetype');
+    src: url('/fonts/AveriaLibre-Regular.woff2') format('woff2'),
+         url('/fonts/AveriaLibre-Regular.ttf') format('truetype');
 }
 
 :root {
