@@ -7,7 +7,7 @@ tags: ["Security", "Cryptography", "Android", "Honda", "Reverse Engineering"]
 
 ## Introduction
 Last week, I published a GitHub repo containing reverse engineering information for the
-head unit of my car, a 2021 Honda Civic: https://github.com/librick/ic1101/.
+head unit of my car, a 2021 Honda Civic: [https://github.com/librick/ic1101/](https://github.com/librick/ic1101/).
 
 I decided to attempt to reverse engineer the head unit for several reasons.
 I wanted to audit the security of my car, I wanted to gain insights into the state of software development and security in the automotive
@@ -29,7 +29,7 @@ I want newer versions of Android to be ported to the head unit (the head unit ru
 
 I want to create an ecosystem in which people collaborate and release new applications for the head unit, or enable users to install different operating systems entirely. I think that cars are underappreciated in their potential to act as ruggedized, generic compute nodes. My car is always close by, why not integrate it more into my digital ecosystem? I also just want to gain a deeper understanding of embedded Linux, Android, and automotive software engineering because I find it interesting.
 
-To that end, the source of truth for this project is GitHub repo: https://github.com/librick/ic1101/.
+To that end, the source of truth for this project is GitHub repo: [https://github.com/librick/ic1101/](https://github.com/librick/ic1101/).
 This post will probably contain excerpts and repeated info from that repo. Consider this article as an introduction and pointer to the repo.
 
 ## Limited Documentation and Public Safety
@@ -44,7 +44,7 @@ If I can't read the source code of my car, I don't trust it. More importantly, i
 It could be argued that, because the head unit doesn't have a cellular data connection, it's secure. This is a false assumption.
 Cellular data is only one interface out of many others. The head unit supports Bluetooth, Wi-Fi, CAN, XM radio, and HD radio. Each of these are complex protocols involving lots of code and large attack surfaces.
 
-Last year, some Mazda cars were accidentally bricked by a radio station broadcast omitting file extensions: https://arstechnica.com/cars/2022/02/radio-station-snafu-in-seattle-bricks-some-mazda-infotainment-systems/. That was an accident, not the work of a malicious actor. It demonstrates that cars are increasingly complex, and increasingly vulnerable to exploits.
+Last year, some Mazda cars were accidentally bricked by a radio station broadcast omitting file extensions: [https://arstechnica.com/cars/2022/02/radio-station-snafu-in-seattle-bricks-some-mazda-infotainment-systems/](https://arstechnica.com/cars/2022/02/radio-station-snafu-in-seattle-bricks-some-mazda-infotainment-systems/). That was an accident, not the work of a malicious actor. It demonstrates that cars are increasingly complex, and increasingly vulnerable to exploits.
 
 Consider Stagefright bugs. As I understand it, although it was published in 2015, [it affected several earlier Android versions, including 4.2.2](https://en.wikipedia.org/wiki/Stagefright_(bug)). As far as I know, my car's head unit has never been patched against Stagefright bugs. All it takes is a bug in one library (such as for HD radio image processing) and a widely-published exploit for something like this to be a big problem. I'm pretty sure the head unit is vulnerable to Stagefright exploits c. 2014, a host of webkit exploits, and a plethora of the several other Linux/Android exploits that surfaced between the launch of Android Jelly Bean 4.2.2 and when I bought my car. The same exploits that allow me to root the head unit are likely available to bad actors.
 
