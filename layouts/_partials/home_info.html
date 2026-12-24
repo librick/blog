@@ -4,11 +4,11 @@
     <img id="profile" src="/images/profile.png" alt="" />
     <div class="home-name">{{ .Title }}</div>
     {{- with .Roles }}
-    <div class="home-roles">
-      {{- range $i, $role := . }}
-      {{- if $i }} <span aria-hidden="true">·</span> {{ end }}{{ $role }}
+    <ul class="home-roles" role="list">
+      {{- range . }}
+      <li>{{ . }}</li>
       {{- end }}
-    </div>
+    </ul>
     {{- end }}
     {{ partial "social_icons.html" . }}
   </div>

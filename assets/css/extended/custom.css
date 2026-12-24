@@ -46,6 +46,15 @@
 	color: var(--secondary);
 }
 
+.home-roles li {
+	display: inline;
+}
+
+.home-roles li + li::before {
+	content: " · ";
+	content: " · " / "";
+}
+
 .social-icons {
 	grid-area: links;
 	margin-top: 4px;
