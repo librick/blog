@@ -293,10 +293,6 @@ div.logo a img {
 	order: 1;
 }
 
-article header.entry-header h2 {
-	font-family: Ubuntu, var(--font-stack);
-}
-
 article.post-entry {
 	transition: transform 0.1s, background-color 120ms ease;
 	-webkit-tap-highlight-color: var(--accent-tap);
