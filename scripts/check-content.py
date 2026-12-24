@@ -56,6 +56,20 @@ def inline_children(tokens):
                 line += 1
 
 
+def link_texts(tokens):
+    children = list(inline_children(tokens))
+    for index, (child, line) in enumerate(children):
+        if child.type != "link_open":
+            continue
+        text = ""
+        for inner, _ in children[index + 1 :]:
+            if inner.type == "link_close":
+                break
+            if inner.type in ("text", "code_inline"):
+                text += inner.content
+        yield child, text, line
+
+
 @rule
 def forbid_level_one_headings(tokens):
     return [
@@ -128,6 +142,16 @@ def require_code_block_language(tokens):
         for token in tokens
         if token.type == "code_block"
         or (token.type == "fence" and token.info.strip() == "")
+    ]
+
+
+@rule
+def require_archived_links_to_web_archive(tokens):
+    return [
+        line
+        for link, text, line in link_texts(tokens)
+        if text.strip().lower() == "archived"
+        and not link.attrs.get("href", "").startswith("https://web.archive.org/web/")
     ]
 
 
