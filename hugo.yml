@@ -25,6 +25,8 @@ params:
     ShowCodeCopyButtons: true
     hideSummary: true
     defaultTheme: dark
+    assets:
+        safari_pinned_tab: "favicon.svg"
     label:
         text: Juniperspring🌱
     homeInfoParams:
