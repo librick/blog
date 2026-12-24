@@ -47,6 +47,15 @@ def html_tokens(tokens):
                 yield child, token
 
 
+def inline_children(tokens):
+    for token in tokens:
+        line = first_line(token) if token.map else None
+        for child in token.children or []:
+            yield child, line
+            if child.type in ("softbreak", "hardbreak"):
+                line += 1
+
+
 @rule
 def forbid_level_one_headings(tokens):
     return [
@@ -76,6 +85,16 @@ def forbid_skipped_heading_levels(tokens):
                 lines.append(first_line(token))
             previous_level = level
     return lines
+
+
+@rule
+def forbid_http_links(tokens):
+    return [
+        line
+        for child, line in inline_children(tokens)
+        if child.type == "link_open"
+        and child.attrs.get("href", "").lower().startswith("http://")
+    ]
 
 
 def parse_arguments(arguments):
