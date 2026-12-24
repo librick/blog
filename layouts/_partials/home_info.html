@@ -3,7 +3,13 @@
   <div class="bio-cols">
     <img id="profile" src="/images/profile.png" alt="" />
     <div class="home-name">{{ .Title }}</div>
-    <div class="home-roles">Technologist · Software Architect · Consultant</div>
+    {{- with .Roles }}
+    <div class="home-roles">
+      {{- range $i, $role := . }}
+      {{- if $i }} <span aria-hidden="true">·</span> {{ end }}{{ $role }}
+      {{- end }}
+    </div>
+    {{- end }}
     {{ partial "social_icons.html" . }}
   </div>
 </article>
