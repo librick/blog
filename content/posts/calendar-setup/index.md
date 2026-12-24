@@ -19,7 +19,7 @@ So as long as I can access my Home Assistant dashboard, I can access all of my c
 
 I connect to every calendar with Home Assistant's native integrations:
 - I connect Home Assistant to Google calendars via the [Google Calendar integration](https://www.home-assistant.io/integrations/google/)
-- I connect Home Assistant to CalDAV calendars via the [CALDAV integration](https://www.home-assistant.io/integrations/caldav/)
+- I connect Home Assistant to CalDAV calendars via the [CalDAV integration](https://www.home-assistant.io/integrations/caldav/)
 
 I *thought* the Google Calendar integration was unnecessary because Google lets you access *your* calendar via CalDAV. In practice, if you use Google Workspace for work, you can't subscribe to a coworker's calendar via CalDAV (if you can, it's not clear how). If you're trying to access calendars for Google Workspace accounts, I recommend using the Google Calendar integration.
 
@@ -29,7 +29,7 @@ I don't like using Google to store my contacts. A common recommendation among pr
 
 I won't cover the use of DAVx5 or Nextcloud in-depth because they're covered extensively elsewhere. (I also ignore the paradox of attempting to maintain privacy on a software stack that sits on top of multiple radios running closed-source modem firmware in concert with Google Play Services).
 
-In addition to my Google calendars, I use a CardDAV server where I store my contacts, and a CalDAV server which exposes the birthdays of those contacts as calendar events. Then I use the Home Assistant [CALDAV integration] to subscribe to the birthdays calendar. This lets me manage my contacts however I want, while still being able to see all of my contact's birthdays on my single calendar view in Home Assistant.
+In addition to my Google calendars, I use a CardDAV server where I store my contacts, and a CalDAV server which exposes the birthdays of those contacts as calendar events. Then I use the Home Assistant [CalDAV integration] to subscribe to the birthdays calendar. This lets me manage my contacts however I want, while still being able to see all of my contact's birthdays on my single calendar view in Home Assistant.
 
 ## Google Calendar Integration & Multiple Organizations
 The Google Calendar integration connects to one or more Google organizations/accounts. Connecting one Google account is straightforward; connecting multiple is trickier.
