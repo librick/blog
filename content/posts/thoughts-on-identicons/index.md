@@ -58,7 +58,7 @@ The main outstanding barriers are:
 
 I leave the rest as an exercise to the reader 😉
 
-[^1]: Kitty GPU-based Terminal Emulator (Sep 23, 2023). ["Kitty"](https://sw.kovidgoyal.net/kitty/).
+[^1]: kitty GPU-based Terminal Emulator (Sep 23, 2023). ["kitty"](https://sw.kovidgoyal.net/kitty/).
 [^2]: drhus/awesome-identicons (Sep 23, 2023) ["awesome-identicons"](https://github.com/drhus/awesome-identicons).
 [^3]: SSH Key Fingerprints, Identicons, and ASCII Art (Sep 26, 2017). ["Tyler Cipriani"](https://ikiwiki.tylercipriani.com/blog/2017/09/26/ssh-key-fingerprints-identicons-and-ascii-art/).
 [^4]: Hash Visualization: a New Technique to improve Real-World Security ["Hash Visualization: a New Technique to improve Real-World Security"](http://www.netsec.ethz.ch/publications/papers/validation.pdf).
