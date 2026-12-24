@@ -4,7 +4,7 @@
         <img id="profile" src="/images/profile.png" />
         <div class="home-name">{{ .Title }}</div>
         <div class="home-roles">Technologist · Software Architect · Consultant</div>
-        {{ partial "social_icons.html" (dict "align" site.Params.homeInfoParams.AlignSocialIconsTo) }}
+        {{ partial "social_icons.html" . }}
     </div>
 </article>
 {{- end -}}
