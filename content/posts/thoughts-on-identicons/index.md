@@ -61,7 +61,7 @@ I leave the rest as an exercise to the reader 😉
 [^1]: kitty GPU-based Terminal Emulator (Sep 23, 2023). ["kitty"](https://sw.kovidgoyal.net/kitty/).
 [^2]: drhus/awesome-identicons (Sep 23, 2023) ["awesome-identicons"](https://github.com/drhus/awesome-identicons).
 [^3]: SSH Key Fingerprints, Identicons, and ASCII Art (Sep 26, 2017). ["Tyler Cipriani"](https://ikiwiki.tylercipriani.com/blog/2017/09/26/ssh-key-fingerprints-identicons-and-ascii-art/).
-[^4]: Hash Visualization: a New Technique to improve Real-World Security ["Hash Visualization: a New Technique to improve Real-World Security"](http://www.netsec.ethz.ch/publications/papers/validation.pdf).
+[^4]: Hash Visualization: a New Technique to improve Real-World Security ["Hash Visualization: a New Technique to improve Real-World Security"](https://www.netsec.ethz.ch/publications/papers/validation.pdf).
 [^5]: This Person Does Not Exist (Sep 23, 2023). ["This Person Does Not Exist"](https://thispersondoesnotexist.com/).
 [^6]: Face Generation and Editing with StyleGAN: A Survey. ["Face Generation and Editing with StyleGAN"](https://arxiv.org/pdf/2212.09102.pdf).
 [^7]: WordPress Plugin: Wavatars (Dec 17, 2007). ["Shamus Young"](https://www.shamusyoung.com/twentysidedtale/?p=1462).
