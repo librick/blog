@@ -21,7 +21,6 @@ params:
     author: "Eric McDonald"
     description: "Personal blog of Eric McDonald. Notes on software engineering and security research."
     ShowToc: true
-    ShowPostNavLinks: false
     ShowCodeCopyButtons: true
     hideSummary: true
     defaultTheme: dark
