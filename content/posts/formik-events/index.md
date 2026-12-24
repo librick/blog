@@ -146,7 +146,7 @@ this example is solely pedagogical (don't do this in practice):
 
 ## The Problem
 While `setFieldValue` and `setFieldTouched` are useful escape hatches,
-in my opinion they shouldn’t be the primary way to connect Formik to custom input components.
+in my opinion they shouldn't be the primary way to connect Formik to custom input components.
 Given an arbitrary input (a native HTML input element or a custom component),
 developers shouldn't have to worry about *how* to connect it to Formik, so long as their component
 props conform to some loosely-defined interface.
