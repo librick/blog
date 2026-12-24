@@ -27,7 +27,7 @@ The problem in the above scenario is that authentication is only actually being 
 Existing TOTP implementations allow users to authenticate to websites (think "I'm the website google.com, is this person really John Smith?").
 Existing TOTP implementations *don't* authenticate websites to users (think "I'm John Smith, is this website really google.com?").
 
-## Bi-Directional Alternative
+## Bidirectional Alternative
 Imagine the scenario where, in addition to asking you for your TOTP code (let's call this `z`), a website also provided you with its own TOTP code (let's call this `z'`).
 Within your authenticator app, you'd select the desired website from a list of stored websites.
 But rather than being shown a TOTP code right away (`z`), you'd be prompted for the TOTP code provided by the website (`z'`).
@@ -42,7 +42,7 @@ At this point, you could change your password on the legitimate site and report 
 If the code `z'` is valid, the authenticator app would provide you with the usual TOTP code `z` and you would sign in as usual.
 If the code `z'` is NOT valid, the authenticator app would never provide you with the TOTP code required by the legitimate website.
 
-## Bi-Directional Authentication in the RFC
+## Bidirectional Authentication in the RFC
 I mused over this for long enough that I exhausted the TOTP and HOTP Wikipedia articles and went on to read the RFCs.
 There are (at least) two main standards related to TOTP.
 [RFC 4226](https://datatracker.ietf.org/doc/html/rfc4226) defines a more generic HMAC&#8209;Based OTP algorithm (HOTP).
@@ -95,7 +95,7 @@ TOTP limits accessibility by using short timeouts (30 seconds by default).
 Adding a second code implies a twofold increase in the amount of time required by a user to authenticate to a service.
 Further, TOTP codes aren't intuitive to a non-technical audience. In my opinion, this is evidenced by a lack of wider adoption. Adding a second code to the mix only increases the potential for confusion.
 
-I understand the absence of a widely implemented bi-directional TOTP standard in light of these constraints.
+I understand the absence of a widely implemented bidirectional TOTP standard in light of these constraints.
 
 
 ## Appendix: Phishing vs TOTP Timeouts
