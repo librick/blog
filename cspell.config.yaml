@@ -5,14 +5,12 @@ flagWords: []
 ignorePaths:
   - ".git/*"
   - ".gitignore"
-  - ".vscode/extensions.json"
   - ".vscode/settings.json"
   - "**/*.svg"
-  - "static/browserconfig.xml"
   - "cspell.config.yaml"
   - "go.mod"
   - "go.sum"
-# see: https://cspell.org/configuration/patterns/#verbose-regular-expressionsaml
+# see: https://cspell.org/configuration/patterns/#verbose-regular-expressions
 patterns:
   - name: markdown_code_block
     pattern: |
@@ -44,7 +42,6 @@ words:
   - "csu"
   - "ecdsap256sha256"
   - "ecdsap384sha384"
-  - "ecdsap384sha384"
   - "aquaponic"
   - "aquaponics"
   - "lifetrac"
@@ -55,7 +52,6 @@ words:
   - "jakubowski"
   - "turn-arounds"
   - "keybase"
-  - "head unit"
   - "juniperspring"
   - "namecheap"
   - "lockdown"
@@ -86,7 +82,6 @@ words:
   - "overreliance"
   - "seedable"
   - "tegra"
-  - "juniperspring"
   - "markdownify"
   - "fips"
   - "secp256r1"
