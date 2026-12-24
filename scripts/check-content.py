@@ -65,6 +65,19 @@ def forbid_html_level_one_headings(tokens):
     ]
 
 
+@rule
+def forbid_skipped_heading_levels(tokens):
+    lines = []
+    previous_level = 1
+    for token in tokens:
+        if token.type == "heading_open":
+            level = int(token.tag[1:])
+            if level > previous_level + 1:
+                lines.append(first_line(token))
+            previous_level = level
+    return lines
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-content.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
