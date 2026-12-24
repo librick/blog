@@ -16,7 +16,7 @@ By specifying markdown in the place of an SSH key comment, you could embed scrip
 which would be executed upon navigation to the `System -> Administration` settings page.
 
 I emailed Jon from the OpenWrt team; they pushed a patch the next day[^3][^4].
-After getting written permission from the OpenWrt (via email), I filed for a CVE.
+After getting written permission from the OpenWrt team (via email), I filed for a CVE.
 I was assigned CVE-2022-41435[^5][^6][^7].
 
 SSH comment injection presents a unique attack vector; it has nothing to do with the security of asymmetric crypto or the SSH protocol. However it is a source of user-provided input that should be untrusted and properly sanitized.
