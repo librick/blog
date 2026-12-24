@@ -107,6 +107,20 @@ def forbid_empty_link_targets(tokens):
     ]
 
 
+@rule
+def forbid_duplicate_headings(tokens):
+    seen = set()
+    lines = []
+    for index, token in enumerate(tokens):
+        if token.type != "heading_open":
+            continue
+        text = " ".join(tokens[index + 1].content.split()).lower()
+        if text in seen:
+            lines.append(first_line(token))
+        seen.add(text)
+    return lines
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-content.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
