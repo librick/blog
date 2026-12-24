@@ -14,6 +14,7 @@ except ImportError:
 DELIMITER = "---"
 HTML_TAG_PATTERN = re.compile(r"<\s*/?\s*([a-zA-Z][a-zA-Z0-9-]*)")
 PERMITTED_HTML_TAGS = ("br",)
+PLAIN_TEXT_URL_PATTERN = re.compile(r"(?:https?://|ftp://|\bwww\.)\S", re.IGNORECASE)
 
 RULES = []
 
@@ -166,6 +167,24 @@ def forbid_autolinks(tokens):
         for child, line in inline_children(tokens)
         if child.type == "link_open" and child.markup == "autolink"
     ]
+
+
+@rule
+def forbid_plain_text_urls(tokens):
+    lines = []
+    link_depth = 0
+    for child, line in inline_children(tokens):
+        if child.type == "link_open":
+            link_depth += 1
+        elif child.type == "link_close":
+            link_depth -= 1
+        elif (
+            child.type == "text"
+            and link_depth == 0
+            and PLAIN_TEXT_URL_PATTERN.search(child.content)
+        ):
+            lines.append(line)
+    return sorted(set(lines))
 
 
 def parse_arguments(arguments):
