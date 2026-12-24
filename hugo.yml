@@ -26,6 +26,7 @@ params:
     defaultTheme: dark
     assets:
         safari_pinned_tab: "favicon.svg"
+        theme_color: "#1d1e20"
     label:
         text: Juniperspring
         icon: favicon.svg
