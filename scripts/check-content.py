@@ -121,6 +121,16 @@ def forbid_duplicate_headings(tokens):
     return lines
 
 
+@rule
+def require_code_block_language(tokens):
+    return [
+        first_line(token)
+        for token in tokens
+        if token.type == "code_block"
+        or (token.type == "fence" and token.info.strip() == "")
+    ]
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-content.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
