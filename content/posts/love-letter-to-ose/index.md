@@ -68,7 +68,7 @@ They can be found scattered throughout Factor e Farm, from the HabLab to the spa
 In October, work began on an industrial-scale 3D printer with the long-term goal of printing
 modular housing materials from waste plastic.
 <br><br>
-[OSE Wiki: 3D Printer]()<br>
+[OSE Wiki: 3D Printer](https://wiki.opensourceecology.org/wiki/3D_Printer)<br>
 [OSE Wiki: D3D](https://wiki.opensourceecology.org/wiki/D3D)
 
 ![D3D 3D printer](2021-09-ose-hablab-d3d.jpg "D3D 3D printer in the HabLab")<br>
