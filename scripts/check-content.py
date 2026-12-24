@@ -199,6 +199,17 @@ def forbid_curly_quotes(tokens):
     )
 
 
+@rule
+def forbid_underscore_emphasis(tokens):
+    return sorted(
+        {
+            line
+            for child, line in inline_children(tokens)
+            if child.type in ("em_open", "strong_open") and child.markup.startswith("_")
+        }
+    )
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-content.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
