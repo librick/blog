@@ -12,7 +12,8 @@ except ImportError:
     sys.exit(2)
 
 DELIMITER = "---"
-HTML_LEVEL_ONE_HEADING_PATTERN = re.compile(r"<h1[\s>]", re.IGNORECASE)
+HTML_TAG_PATTERN = re.compile(r"<\s*/?\s*([a-zA-Z][a-zA-Z0-9-]*)")
+PERMITTED_HTML_TAGS = ("br",)
 
 RULES = []
 
@@ -38,15 +39,6 @@ def first_line(token):
     return token.map[0] + 1
 
 
-def html_tokens(tokens):
-    for token in tokens:
-        if token.type == "html_block":
-            yield token, token
-        for child in token.children or []:
-            if child.type == "html_inline":
-                yield child, token
-
-
 def inline_children(tokens):
     for token in tokens:
         line = first_line(token) if token.map else None
@@ -54,6 +46,15 @@ def inline_children(tokens):
             yield child, line
             if child.type in ("softbreak", "hardbreak"):
                 line += 1
+
+
+def html_tokens(tokens):
+    for token in tokens:
+        if token.type == "html_block":
+            yield token, first_line(token)
+    for child, line in inline_children(tokens):
+        if child.type == "html_inline":
+            yield child, line
 
 
 def link_texts(tokens):
@@ -80,12 +81,15 @@ def forbid_level_one_headings(tokens):
 
 
 @rule
-def forbid_html_level_one_headings(tokens):
-    return [
-        first_line(parent)
-        for token, parent in html_tokens(tokens)
-        if HTML_LEVEL_ONE_HEADING_PATTERN.search(token.content)
-    ]
+def forbid_html_tags(tokens):
+    return sorted(
+        {
+            line
+            for token, line in html_tokens(tokens)
+            for tag in HTML_TAG_PATTERN.findall(token.content)
+            if tag.lower() not in PERMITTED_HTML_TAGS
+        }
+    )
 
 
 @rule
