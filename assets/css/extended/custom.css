@@ -454,6 +454,10 @@ div.bio-cols img#profile {
 	}
 }
 
+.post-description {
+	text-wrap: balance;
+}
+
 .post-content a {
 	color: var(--accent);
 }
