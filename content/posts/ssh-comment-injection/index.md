@@ -15,7 +15,7 @@ At the time of publication, OpenWrt LuCI failed to properly sanitize OpenSSH pub
 By specifying markdown in the place of an SSH key comment, you could embed scripts within LuCI,
 which would be executed upon navigation to the `System -> Administration` settings page.
 
-I emailed Jon from the OpenWrt team; they pushed a patch the next day[^3][^4].
+I emailed Jo from the OpenWrt team; they pushed a patch the next day[^3][^4].
 After getting written permission from the OpenWrt team (via email), I filed for a CVE.
 I was assigned CVE-2022-41435[^5][^6][^7].
 
