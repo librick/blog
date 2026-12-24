@@ -24,7 +24,7 @@ It could be argued that tags are limited in their use as generic search optimiza
 I think tags serve a useful purpose by grouping content. I like that Hugo makes it easy to use tags.
 
 ### Go and Go Modules
-Because Hugo is written in Go, I can leverage the Go ecosystem. I like working with Go modules far more than working with NPM packages.
+Because Hugo is written in Go, I can leverage the Go ecosystem. I like working with Go modules far more than working with npm packages.
 I think Go module versioning is much more intuitive, and I appreciate how Go couples module versioning with git repos. I anticipate that this will make updating a Hugo-based blog easier than updating a Gatsby-based blog.
 
 ### Speed
@@ -47,7 +47,7 @@ I liked that I could simply commit to main and see updates online in minutes.
 
 ## What I didn't like about Gatsby
 ### Node.js and Updates
-Most of the issues I had with Gatsby were issues with NPM packages and Node.js.
+Most of the issues I had with Gatsby were issues with npm packages and Node.js.
 Updating was a pain. I was never sure whether to update Node.js/npm versions, Gatsby versions, or Gatsby plugin versions.
 
 Ideally, I would have run `npm update` or `yarn update` and everything would sort itself out, but I increasingly encountered package conflicts. At times I resorted to rebuilding the site and copy-pasting existing articles over when a new major version of Gatsby was released.   
