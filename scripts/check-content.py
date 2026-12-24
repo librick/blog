@@ -159,6 +159,15 @@ def require_archived_links_to_web_archive(tokens):
     ]
 
 
+@rule
+def forbid_autolinks(tokens):
+    return [
+        line
+        for child, line in inline_children(tokens)
+        if child.type == "link_open" and child.markup == "autolink"
+    ]
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-content.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
