@@ -82,7 +82,7 @@ See everyone sometime down the road 🌱
 
 Eric
 
-[^1]: McDonald, E. (2023). ["Honda Reverse Engineering"](https://juniperspring.org/posts/honda-reverse-engineering/). Juniperspring. Retrieved June 13, 2026.
+[^1]: McDonald, E. (2023). ["Honda Reverse Engineering"]({{< ref "/posts/honda-reverse-engineering" >}}). Juniperspring. Retrieved June 13, 2026.
 [^2]: McDonald, E. (n.d.). ["Display Audio Update Files"](https://github.com/librick/ic1101/blob/main/docs/updates.md). GitHub. Retrieved June 13, 2026.
 [^3]: McDonald, E. (n.d.). ["ota-builder"](https://github.com/librick/ic1101/tree/main/ota-builder). GitHub. Retrieved June 13, 2026.
 [^4]: felixlennart (September 22, 2022). ["Install American firmware on European head unit"](https://www.civicx.com/forum/threads/install-american-firmware-on-european-head-unit.78015/page-3). 2016+ Honda Civic Forum (CivicX.com). Retrieved June 13, 2026.
