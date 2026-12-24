@@ -17,6 +17,90 @@ DOUBLE_QUOTED_PATTERN = re.compile(r'"(?:[^"\\]|\\.)*"')
 ESCAPE_PATTERN = re.compile(r"\\(.)")
 DATE_PATTERN = re.compile(r"([0-9]{4})-([0-9]{2})-([0-9]{2})")
 
+TITLE_WORD_PUNCTUATION = ",;:!?()[]\"'“”‘’"
+CHICAGO_LOWERCASE_WORDS = (
+    "a",
+    "amid",
+    "amidst",
+    "among",
+    "amongst",
+    "an",
+    "and",
+    "as",
+    "at",
+    "atop",
+    "beneath",
+    "beside",
+    "between",
+    "beyond",
+    "but",
+    "despite",
+    "during",
+    "except",
+    "for",
+    "from",
+    "into",
+    "nor",
+    "of",
+    "onto",
+    "or",
+    "per",
+    "the",
+    "to",
+    "toward",
+    "towards",
+    "unto",
+    "upon",
+    "versus",
+    "via",
+    "vs",
+    "with",
+    "within",
+    "without",
+)
+CHICAGO_AMBIGUOUS_WORDS = (
+    "about",
+    "above",
+    "across",
+    "after",
+    "along",
+    "around",
+    "before",
+    "behind",
+    "below",
+    "besides",
+    "by",
+    "down",
+    "following",
+    "in",
+    "inside",
+    "like",
+    "near",
+    "off",
+    "on",
+    "opposite",
+    "out",
+    "outside",
+    "over",
+    "past",
+    "plus",
+    "round",
+    "since",
+    "through",
+    "throughout",
+    "till",
+    "under",
+    "underneath",
+    "unlike",
+    "until",
+    "up",
+    "worth",
+)
+TITLE_CASE_DECISIONS = (
+    "Injection in",
+    "Locked Out",
+)
+
 RULES = []
 
 
@@ -206,6 +290,67 @@ def comparable(text):
     return text.lower().removesuffix(".")
 
 
+def title_words(text):
+    tokens = text.split(" ")
+    return [
+        (
+            token.strip(TITLE_WORD_PUNCTUATION),
+            index in (0, len(tokens) - 1) or tokens[index - 1].endswith(":"),
+            tokens[index - 1].strip(TITLE_WORD_PUNCTUATION) if index else None,
+        )
+        for index, token in enumerate(tokens)
+    ]
+
+
+def is_kept_as_written(word):
+    return (
+        word == ""
+        or not word[0].isalpha()
+        or any(character.isdigit() or character == "." for character in word)
+        or any(
+            character.isupper() for part in word.split("-") for character in part[1:]
+        )
+    )
+
+
+def is_mid_title_word_in(word, is_edge, word_list):
+    return not is_edge and word.lower() in word_list
+
+
+def has_lowercase_chicago_major_word(text):
+    return any(
+        not is_kept_as_written(word)
+        and not is_mid_title_word_in(
+            word, is_edge, CHICAGO_LOWERCASE_WORDS + CHICAGO_AMBIGUOUS_WORDS
+        )
+        and not word[0].isupper()
+        for word, is_edge, _ in title_words(text)
+    )
+
+
+def has_capitalized_chicago_minor_word(text):
+    return any(
+        not is_kept_as_written(word)
+        and is_mid_title_word_in(word, is_edge, CHICAGO_LOWERCASE_WORDS)
+        and word != word.lower()
+        for word, is_edge, _ in title_words(text)
+    )
+
+
+def has_unreviewed_chicago_ambiguous_word(text):
+    return any(
+        not is_kept_as_written(word)
+        and (
+            ("-" in word and word not in TITLE_CASE_DECISIONS)
+            or (
+                is_mid_title_word_in(word, is_edge, CHICAGO_AMBIGUOUS_WORDS)
+                and f"{previous_word} {word}" not in TITLE_CASE_DECISIONS
+            )
+        )
+        for word, is_edge, previous_word in title_words(text)
+    )
+
+
 @rule
 def require_frontmatter_block(frontmatter):
     if frontmatter.has_block:
@@ -263,6 +408,21 @@ def forbid_title_escape_sequences_other_than_quote_and_backslash(frontmatter):
     return lines_where_double_quoted_text(
         frontmatter, "title", lambda text: has_escape_other_than(text, '"\\')
     )
+
+
+@rule
+def require_chicago_title_major_words_capitalized(frontmatter):
+    return lines_where_text(frontmatter, "title", has_lowercase_chicago_major_word)
+
+
+@rule
+def require_chicago_title_minor_words_lowercase(frontmatter):
+    return lines_where_text(frontmatter, "title", has_capitalized_chicago_minor_word)
+
+
+@rule
+def require_chicago_title_ambiguous_words_reviewed(frontmatter):
+    return lines_where_text(frontmatter, "title", has_unreviewed_chicago_ambiguous_word)
 
 
 @rule
