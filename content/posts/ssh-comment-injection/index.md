@@ -13,7 +13,7 @@ OpenSSH 8.2, released Feb. 14th, 2020, added support for new FIDO public key typ
 
 At the time of discovery, OpenWrt LuCI failed to properly sanitize OpenSSH public key comments.
 By specifying markup in the place of an SSH key comment, you could embed scripts within LuCI,
-which would be executed upon navigation to the `System -> Administration` settings page.
+which would be executed upon navigation to the `System -> Administration -> SSH-Keys` settings tab.
 
 I emailed Jo from the OpenWrt team; they pushed a patch the next day[^3][^4].
 After getting written permission from the OpenWrt team (via email), I filed for a CVE.
