@@ -28,5 +28,5 @@ Thanks to the OpenWrt team for the quick response time, and thanks for contribut
 [^3]: OpenWrt (May 02, 2023). ["OpenWrt developer guide, security, vulnerability reporting"](https://openwrt.org/docs/guide-developer/security#vulnerability_reporting). OpenWrt. Retrieved May 30, 2023.  
 [^4]: GitHub. ["OpenWrt LuCI commit: luci-mod-system: sshkeys.js: prevent XSS through pubkey comments"](https://github.com/openwrt/luci/commit/944b55738e7f9685865d5298248b7fbd7380749e).  
 [^5]: MITRE (Sep 26, 2022). ["MITRE CVE-2022-41435"](https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-41435). [Archived](https://web.archive.org/web/20230530152700/https://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2022-41435) from the original on May 30, 2023. Retrieved May 30, 2023.  
-[^6]: NIST (Nov 04, 2022). ["NIST CVE-2022-41435"](https://nvd.nist.gov/vuln/detail/CVE-2022-41435).  
+[^6]: NIST (Nov 03, 2022). ["NIST CVE-2022-41435"](https://nvd.nist.gov/vuln/detail/CVE-2022-41435).  
 [^7]: GitHub. ["librick gist, CVE-2022-41435"](https://gist.github.com/librick/eacf19bcfc5ca964e0882b4ef9864bf5). GitHub. [Archived](https://web.archive.org/web/20230530152019/https://gist.github.com/librick/eacf19bcfc5ca964e0882b4ef9864bf5) from the original on May 30, 2023. Retrieved May 30, 2023.
