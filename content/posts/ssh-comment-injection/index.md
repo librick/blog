@@ -12,7 +12,7 @@ OpenWrt is open source router and Wi-Fi access point software. LuCI is the web-b
 OpenSSH 8.2, released Feb. 14th, 2020, added support for new FIDO public key types, such as "ecdsa-sk" and "ed25519-sk"[^2]. I wanted to see if Dropbear supported these new key types. It was during this time that I discovered a persistent XSS vector in LuCI.
 
 At the time of publication, OpenWrt LuCI failed to properly sanitize OpenSSH public key comments.
-By specifying markdown in the place of an SSH key comment, you could embed scripts within LuCI,
+By specifying markup in the place of an SSH key comment, you could embed scripts within LuCI,
 which would be executed upon navigation to the `System -> Administration` settings page.
 
 I emailed Jo from the OpenWrt team; they pushed a patch the next day[^3][^4].
