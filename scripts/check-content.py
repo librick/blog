@@ -16,6 +16,9 @@ HTML_TAG_PATTERN = re.compile(r"<\s*/?\s*([a-zA-Z][a-zA-Z0-9-]*)")
 PERMITTED_HTML_TAGS = ("br",)
 PLAIN_TEXT_URL_PATTERN = re.compile(r"(?:https?://|ftp://|\bwww\.)\S", re.IGNORECASE)
 CURLY_QUOTE_PATTERN = re.compile("[\u2018\u2019\u201c\u201d]")
+INTERNAL_URL_PATTERN = re.compile(
+    r"(?:https?://(?:www\.)?juniperspring\.org(?:[/?#]|$)|/(?!/))", re.IGNORECASE
+)
 
 RULES = []
 
@@ -208,6 +211,16 @@ def forbid_underscore_emphasis(tokens):
             if child.type in ("em_open", "strong_open") and child.markup.startswith("_")
         }
     )
+
+
+@rule
+def forbid_hardcoded_internal_links(tokens):
+    return [
+        line
+        for child, line in inline_children(tokens)
+        if child.type == "link_open"
+        and INTERNAL_URL_PATTERN.match(child.attrs.get("href", ""))
+    ]
 
 
 def parse_arguments(arguments):
