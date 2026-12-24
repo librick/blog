@@ -64,6 +64,6 @@ I leave the rest as an exercise to the reader 😉
 [^4]: Hash Visualization: a New Technique to improve Real-World Security ["Hash Visualization: a New Technique to improve Real-World Security"](http://www.netsec.ethz.ch/publications/papers/validation.pdf).
 [^5]: This Person Does Not Exist (Sep 23, 2023). ["This Person Does Not Exist"](https://thispersondoesnotexist.com/).
 [^6]: Face Generation and Editing with StyleGAN: A Survey. ["Face Generation and Editing with StyleGAN"](https://arxiv.org/pdf/2212.09102.pdf).
-[^7]: Wordpress Plugin: Wavatars (Dec 17, 2007). ["Shamus Young"](https://www.shamusyoung.com/twentysidedtale/?p=1462).
+[^7]: WordPress Plugin: Wavatars (Dec 17, 2007). ["Shamus Young"](https://www.shamusyoung.com/twentysidedtale/?p=1462).
 
 
