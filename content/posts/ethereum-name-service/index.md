@@ -13,9 +13,9 @@ The ENS entry expires on June 6, 2027. Hopefully I have reason to update it befo
 
 ~ Eric 🌱❤️
 
-### Appendix: ENS Transactions
+## Appendix: ENS Transactions
 - `commit(…)`: https://etherscan.io/tx/0xc57fddc1c2abff2819641fc869e8d57fd4b6b61700cdf9a74443fc64337d9237
 - `register(…)`: https://etherscan.io/tx/0x24011d2162da9775553fa0b811e9571522557fa306dcd56bba2e6f428659b2d8
 
-### Appendix: NameWrapper
+## Appendix: NameWrapper
 You can find the NameWrapper token here: https://etherscan.io/nft/0xD4416b13d2b3a9aBae7AcD5D6C2BbDBE25686401/36418038873844175085055242638825389768286154435479691659442109655360676447218
