@@ -33,7 +33,7 @@ I'm not the first person to consider modern SSH fingerprint algorithms. Cipriani
 references the original implementation and paper[^4]. Cipriani provides their implementation using Unicode characters and
 colors, but ultimately concludes with a noteworthy point:
 >I think the problem of memory persists.
->We’re good at remembering regular pictures, but do abstract pictures count as regular?
+>We're good at remembering regular pictures, but do abstract pictures count as regular?
 
 This reminded me of something I've thought of before but haven't put into words until now.
 We can generate fake pictures of people[^5][^6], and humans are decent at remembering faces.
