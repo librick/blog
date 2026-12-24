@@ -27,7 +27,9 @@ params:
     assets:
         safari_pinned_tab: "favicon.svg"
     label:
-        text: Juniperspring🌱
+        text: Juniperspring
+        icon: favicon.svg
+        iconHeight: 28
     homeInfoParams:
         Title: Eric McDonald
     socialIcons:

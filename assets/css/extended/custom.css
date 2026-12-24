@@ -286,6 +286,11 @@
 
 div.logo a {
 	font-family: 'Averia Libre', var(--font-stack);
+	column-gap: 2px;
+}
+
+div.logo a img {
+	order: 1;
 }
 
 article header.entry-header h2 {
