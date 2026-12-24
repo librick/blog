@@ -97,6 +97,16 @@ def forbid_http_links(tokens):
     ]
 
 
+@rule
+def forbid_empty_link_targets(tokens):
+    return [
+        line
+        for child, line in inline_children(tokens)
+        if child.type == "link_open"
+        and child.attrs.get("href", "").strip() in ("", "#")
+    ]
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-content.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
