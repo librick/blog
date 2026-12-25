@@ -472,6 +472,10 @@ div.bio-cols img#profile {
 	background: var(--accent-tint);
 }
 
+img[width][height] {
+	height: auto;
+}
+
 .logo {
 	flex: 1;
 }
