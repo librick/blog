@@ -234,6 +234,15 @@ def require_blank_line_between_horizontal_rule_and_heading(tokens):
     ]
 
 
+@rule
+def require_blank_line_between_html_block_and_heading(tokens):
+    return [
+        line
+        for index, line in block_indexes_directly_before_headings(tokens)
+        if tokens[index].type == "html_block"
+    ]
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-markdown.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
