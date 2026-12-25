@@ -340,14 +340,18 @@ def has_capitalized_chicago_minor_word(text):
 def has_unreviewed_chicago_ambiguous_word(text):
     return any(
         not is_kept_as_written(word)
-        and (
-            ("-" in word and word not in TITLE_CASE_DECISIONS)
-            or (
-                is_mid_title_word_in(word, is_edge, CHICAGO_AMBIGUOUS_WORDS)
-                and f"{previous_word} {word}" not in TITLE_CASE_DECISIONS
-            )
-        )
+        and is_mid_title_word_in(word, is_edge, CHICAGO_AMBIGUOUS_WORDS)
+        and f"{previous_word} {word}" not in TITLE_CASE_DECISIONS
         for word, is_edge, previous_word in title_words(text)
+    )
+
+
+def has_unreviewed_chicago_hyphenated_word(text):
+    return any(
+        not is_kept_as_written(word)
+        and "-" in word
+        and word not in TITLE_CASE_DECISIONS
+        for word, _, _ in title_words(text)
     )
 
 
@@ -431,6 +435,13 @@ def require_chicago_title_minor_words_lowercase(frontmatter):
 @rule
 def require_chicago_title_ambiguous_words_reviewed(frontmatter):
     return lines_where_text(frontmatter, "title", has_unreviewed_chicago_ambiguous_word)
+
+
+@rule
+def require_chicago_title_hyphenated_words_reviewed(frontmatter):
+    return lines_where_text(
+        frontmatter, "title", has_unreviewed_chicago_hyphenated_word
+    )
 
 
 @rule
