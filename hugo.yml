@@ -34,6 +34,9 @@ params:
     ShowCodeCopyButtons: true
     hideSummary: true
     defaultTheme: dark
+    responsiveImages:
+        widths: [480, 720, 1080, 1440]
+        sizes: "(max-width: 768px) calc(100vw - 28px), 720px"
     assets:
         safari_pinned_tab: "favicon.svg"
         theme_color: "#1d1e20"
