@@ -6,6 +6,13 @@
          url('/fonts/AveriaLibre-Regular.ttf') format('truetype');
 }
 
+@font-face {
+    font-family: 'Averia Libre Logo';
+    font-style:  normal;
+    font-weight: 400;
+    src: url('/fonts/AveriaLibre-Regular-Logo.woff2') format('woff2');
+}
+
 :root {
 	--font-stack: -apple-system, BlinkMacSystemFont, "segoe ui", Roboto, Oxygen, Ubuntu, Cantarell, "open sans", "helvetica neue", sans-serif;
 	--nav-width: var(--main-width);
@@ -295,7 +302,7 @@
 }
 
 div.logo a {
-	font-family: 'Averia Libre', var(--font-stack);
+	font-family: 'Averia Libre Logo', 'Averia Libre', var(--font-stack);
 	column-gap: 2px;
 }
 
