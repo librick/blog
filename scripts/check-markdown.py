@@ -207,6 +207,15 @@ def require_blank_line_between_table_and_heading(tokens):
     ]
 
 
+@rule
+def require_blank_line_between_code_block_and_heading(tokens):
+    return [
+        line
+        for index, line in block_indexes_directly_before_headings(tokens)
+        if tokens[index].type in ("fence", "code_block")
+    ]
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-markdown.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
