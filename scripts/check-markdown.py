@@ -56,12 +56,24 @@ def block_indexes_directly_after_headings(tokens):
             yield index + 3, first_line(token)
 
 
+def is_image_paragraph(tokens, index):
+    if tokens[index].type != "paragraph_open":
+        return False
+    children = tokens[index + 1].children
+    return any(child.type == "image" for child in children) and all(
+        child.type in ("image", "softbreak")
+        or (child.type == "text" and not child.content.strip())
+        for child in children
+    )
+
+
 @rule
 def require_blank_line_between_heading_and_paragraph(tokens):
     return [
         line
         for index, line in block_indexes_directly_after_headings(tokens)
         if tokens[index].type == "paragraph_open"
+        and not is_image_paragraph(tokens, index)
     ]
 
 
@@ -107,6 +119,15 @@ def require_blank_line_between_heading_and_blockquote(tokens):
         line
         for index, line in block_indexes_directly_after_headings(tokens)
         if tokens[index].type == "blockquote_open"
+    ]
+
+
+@rule
+def require_blank_line_between_heading_and_image(tokens):
+    return [
+        line
+        for index, line in block_indexes_directly_after_headings(tokens)
+        if is_image_paragraph(tokens, index)
     ]
 
 
