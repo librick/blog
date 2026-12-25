@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-readonly required_commands=(python3 hugo)
+readonly required_commands=(git python3 hugo)
 for cmd in "${required_commands[@]}"; do
   if ! command -v "$cmd" > /dev/null; then
     printf "missing required command: %s\n" "$cmd" >&2
@@ -14,4 +14,16 @@ cd "$(dirname "$0")/.."
 python3 scripts/check-frontmatter.py --file-paths content/posts/*/index.md
 python3 scripts/check-content.py --file-paths content/*.md content/posts/*/index.md
 python3 scripts/check-pgp-fingerprint.py --key-path static/contact-juniperspring-org.asc --config-path hugo.yml
+
+if [[ -n "${CF_PAGES_COMMIT_SHA:-}" ]]; then
+  commit="$CF_PAGES_COMMIT_SHA"
+else
+  commit="$(git rev-parse HEAD)"
+  if [[ -n "$(git status --porcelain)" ]]; then
+    commit+="-dirty"
+  fi
+fi
+readonly commit
+export HUGO_PARAMS_COMMIT="$commit"
+
 exec hugo "$@"
