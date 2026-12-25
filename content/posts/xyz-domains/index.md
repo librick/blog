@@ -10,6 +10,7 @@ The existing domain ([juniperspring.xyz](https://juniperspring.xyz)) is still su
 but I'm moving away from .xyz domains because .xyz domains tend to get flagged or blocked as spam.
 
 ## Problems With .xyz Domains
+
 **Apple Messages completely blocks messages that contain a URL with a .xyz domain.**
 By block, I mean if you send a text to someone who has an iPhone and include a .xyz link
 in the message body, that person will never see the message. **The message is completely dropped
@@ -27,6 +28,7 @@ A quick search revealed [I'm not the only one with this problem](https://www.spo
 Anecdotally, .xyz domains are also more likely to be blocked by firewalls and to be flagged as spam when shared on social media.
 
 ## Why I Still Like .xyz Domains
+
 There's something indie about .xyz domains that appeals to me.
 I like that they're inexpensive. I think it's important that
 there are corners of the internet in which individuals can have blogs, galleries,

@@ -32,6 +32,7 @@ I won't cover the use of DAVx5 or Nextcloud in-depth because they're covered ext
 In addition to my Google calendars, I use a CardDAV server where I store my contacts, and a CalDAV server which exposes the birthdays of those contacts as calendar events. Then I use the Home Assistant [CalDAV integration] to subscribe to the birthdays calendar. This lets me manage my contacts however I want, while still being able to see all of my contact's birthdays on my single calendar view in Home Assistant.
 
 ## Google Calendar Integration & Multiple Organizations
+
 The Google Calendar integration connects to one or more Google organizations/accounts. Connecting one Google account is straightforward; connecting multiple is trickier.
 
 *This part reads more like a tutorial; you don't need to know this to understand my setup.*
@@ -111,6 +112,7 @@ Because I have (at least) two connections to two *different* Google organization
 **If you modify this file, be sure to restart Home Assistant.** I've found that a full reboot is the fastest way to get the Google Calendar integration to recognize the new credentials. (Go to `Settings > System` and click the power button in the top right corner).
 
 ### Adding Google Calendar Integration Entries
+
 Once you've restarted Home Assistant, go to the Google Calendar Integration page (`Settings > Devices & services > Google Calendar`, or use your web browser to navigate to `http(s)://<your-hostname>:<your-port>/config/integrations/integration/google`). Then click "ADD ENTRY".
 
 When I do this on my end, I see a nice dropdown:

@@ -6,6 +6,7 @@ tags: ["Security", "Cryptography", "Android", "Honda", "Reverse Engineering"]
 ---
 
 ## Introduction
+
 Last week, I published a GitHub repo containing reverse engineering information for the
 head unit of my car, a 2021 Honda Civic: [https://github.com/librick/ic1101/](https://github.com/librick/ic1101/).
 
@@ -17,6 +18,7 @@ This article isn't comprehensive and is barely cohesive; in attempting to discus
 I've probably fallen short on all counts. I hope it promotes discussion.
 
 ## Android Tablets, Rooting, and Ecosystems
+
 The head unit of my car is basically a glorified Android tablet.
 I used a paid service called [Honda Hack](https://www.autohack.org/) to root my head unit for $25.
 Apparently, you pay to access a web server which most likely serves a WebKit exploit.
@@ -33,6 +35,7 @@ To that end, the source of truth for this project is GitHub repo: [https://githu
 This post will probably contain excerpts and repeated info from that repo. Consider this article as an introduction and pointer to the repo.
 
 ## Limited Documentation and Public Safety
+
 Honda is shipping new cars (as of 2021) with software from 2012.
 The 2021 Honda Civic is based on an NVIDIA Tegra 3 SoC, which has little to no publicly-available documentation. In particular, there is very little information on NVIDIA kernel modules and ioctl calls, and no publicly-available documentation on native C libraries and binaries included in the head unit.
 
@@ -41,6 +44,7 @@ Honda Motor Co., Ltd. is putting cars on the road that are black boxes. This is 
 If I can't read the source code of my car, I don't trust it. More importantly, if other people (including security researchers and engineers) can't read the source code of my car, I don't trust it. I risk a speeding ticket if I go even a few miles over the posted limit on a public freeway. Yet companies including Honda are allowed to put cars on the road with outdated software, minimal security guarantees, and evidently insufficient oversight. My 2021 Honda Civic weighs over a metric ton. It can travel up to 126mph. And I'm supposed to take Honda at their word when they say that their software is secure, respects my privacy, and ensures my safety.
 
 ## Radios, Modems, and Stagefright
+
 It could be argued that, because the head unit doesn't have a cellular data connection, it's secure. This is a false assumption.
 Cellular data is only one interface out of many others. The head unit supports Bluetooth, Wi-Fi, CAN, XM radio, and HD radio. Each of these are complex protocols involving lots of code and large attack surfaces.
 
@@ -49,6 +53,7 @@ Last year, some Mazda cars were accidentally bricked by a radio station broadcas
 Consider Stagefright bugs. As I understand it, although it was published in 2015, [it affected several earlier Android versions, including 4.2.2](https://en.wikipedia.org/wiki/Stagefright_(bug)). As far as I know, my car's head unit has never been patched against Stagefright bugs. All it takes is a bug in one library (such as for HD radio image processing) and a widely-published exploit for something like this to be a big problem. I'm pretty sure the head unit is vulnerable to Stagefright exploits c. 2014, a host of WebKit exploits, and a plethora of the several other Linux/Android exploits that surfaced between the launch of Android Jelly Bean 4.2.2 and when I bought my car. The same exploits that allow me to root the head unit are likely available to bad actors.
 
 ## Security Issues are Public Safety Issues
+
 Consider recent news involving teenagers breaking into Kia cars. Teenagers break into random stranger's Kias and go on joyrides. Then local news channels and police sensationalize Kia car break-ins or vilify bored teenagers. It seems like very few people actually demand recalls by Kia. A car that can be unlocked in the span of a TikTok video is a dangerous car; it's a public safety issue.
 
 Honda Civic are shipping with a host of known Linux and Android vulnerabilities.
@@ -57,9 +62,11 @@ But an attacker with access to a car's speakers and central display could still 
 Imagine having to drive a friend to the hospital, but your navigation stops working because a bad actor hijacks your head unit.
 
 ## Competition and Regulation
+
 I can't just buy a more privacy-respecting car or a car with better software. Car manufacturers compete on user-facing technology in cars, but car companies also represent massive economies of scale. They require complex supply chains, massive investment, and multinational government support. The free market alone won't bring me a car that respects my digital freedoms. We need open source hardware, open source software, and incentives for automotive companies to build better, safer, more transparent vehicles.
 
 ## Project Goals and Thoughts for the Future
+
 To that end, there are few areas where I want to see public collaboration, contributions, and pull requests. Feel free to start a fork:
 - **Boot and recovery images from different Honda Civic models and trims**
     - Having access to these would make it easier to develop public-interest exploits, upgrade Android, and boot different Android ROMs or operating systems

@@ -26,6 +26,7 @@ in general and why I'll probably look elsewhere for my next big project.
 
 ## Exploring Formik, Formik's API, and Events 
 ### Brief Introduction to Formik 
+
 Formik provides a convenient way to wire up native HTML input elements to Formik forms.
 Take the following example:
 ```tsx
@@ -78,6 +79,7 @@ formik.values = { title: 'Raiders of the Lost Ark' }
 ```
 
 ### Formik's handleChange and handleBlur
+
 Something that makes Formik easy to use is the way it consumes 
 `onChange` and `onBlur` callback functions provided by native HTML input elements.
 These callbacks are called with HTML element `change` and `blur` events respectively.
@@ -106,6 +108,7 @@ Formik also uses the name of the input ("title") to correlate the value taken fr
 the input's `change` event with the values in Formik's state.
 
 ### Formik's setFieldValue and setFieldTouched
+
 If you want to create a custom input component (one that doesn't use an HTML input/textarea/etc. under the hood),
 Formik recommends you wire it up using `setFieldValue` and `setFieldTouched`. The docs say:
 - `setFieldValue` is "useful for creating custom input change handlers" and
@@ -145,6 +148,7 @@ this example is solely pedagogical (don't do this in practice):
 ```
 
 ## The Problem
+
 While `setFieldValue` and `setFieldTouched` are useful escape hatches,
 in my opinion they shouldn't be the primary way to connect Formik to custom input components.
 Given an arbitrary input (a native HTML input element or a custom component),
@@ -166,6 +170,7 @@ but it adds mental overhead for developers for every form and input. Why can't m
 just appear to Formik as if they're native HTML inputs and use the same pattern everywhere?
 
 ## Exploring a Common Interface: Custom Events
+
 Formik's `handleChange` and `handleBlur` functions are convenient because they
 leverage HTML element `change` and `blur` events which have metadata (e.g., the input name) necessary to
 correlate those callbacks with the relevant Formik state.
@@ -178,6 +183,7 @@ I could just use `formik.handleChange` and `formik.handleBlur`.
 What I really want is a common event interface *for all* inputs, not just native HTML inputs.
 
 ## Formik Internals 
+
 Formik defines event handlers for `handleBlur` and `handleChange`, among others.
 - `handleBlur` expects to receive a `React.FocusEvent<any>`
 - `handleChange` expects to receive a `React.ChangeEvent<any>`
@@ -240,6 +246,7 @@ Both of these implementations are just thin wrappers around other functions:
 - `handleBlur` wraps `executeBlur`
 
 ### Formik Internals, executeChange
+
 Here's the implementation of `executeChange`:
 ```ts
 const executeChange = React.useCallback(
@@ -318,6 +325,7 @@ provide to Formik, but in a custom component, you just need to invoke `onChange`
 ```
 
 ### Formik Internals, executeBlur
+
 Here's the implementation of `executeBlur`:
 
 ```ts
@@ -350,6 +358,7 @@ in order for it to play nice with Formik's `handleChange`.
 
 
 ## Raising Custom Events
+
 React defines `ChangeEvent<...>` and `FocusEvent<...>` as:
 ```ts
 interface ChangeEvent<T = Element> extends SyntheticEvent<T> {
@@ -402,6 +411,7 @@ specifying `event.target.type` as "text" or something similar, but *technically*
 the only thing that matters is that it doesn't match any of the more specific value parsing blocks 🤷
 
 ## Putting It All Together
+
 If you *really* wanted to use events as a common interface for all of your input components,
 and you *really* wanted to use Formik, you could probably do something akin to:
 ```ts

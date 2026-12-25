@@ -37,6 +37,7 @@ Geographic diversity was matched by a diversity of professions, from mechanical 
 The month was divided into five separate projects. In the span of a month, we put up the frame of a house, built a greenhouse, assembled 3D printers, and welded together a tractor out of 4x4 square tubing.
 
 ### Seed Eco-Home
+
 September started with the Seed Eco-Home, a modular home design built from individual panels to be assembled like a Lego set.
 [OSE Wiki: Seed Eco-Home](https://wiki.opensourceecology.org/wiki/Seed_Eco-Home)
 [OSE Wiki: Seed Eco-Home v2](https://wiki.opensourceecology.org/wiki/Seed_Home_v2)
@@ -47,6 +48,7 @@ September started with the Seed Eco-Home, a modular home design built from indiv
 ![Second floor with windows](2021-09-ose-seed-home-windows.jpg "Seed Eco-Home windows")
 
 ### Aquaponic Greenhouse
+
 The aquaponic greenhouse attaches to the Seed Eco-Home.
 The primary design element is a series of vertical pipes that maximize growing space.
 Prior builds used a system of trenches to hold water. Our build used an above-ground reservoir to reduce construction time.
@@ -86,6 +88,7 @@ it was assembled completely on-site at the FeF workshop.
 ![Tractor frame and winch](2021-09-ose-lifetrac-frame-and-winch.jpg "Aligning the central axle with the bearings required plenty of brute-force strength, using a winch to hold the weight")
 
 #### LifeTrac Wheels
+
 One of the tenets of Open Source Ecology is lifetime design. Metal wheels prevent the need for tire changes (albeit in exchange for a rougher ride). Marcin has a particular affinity for rebar. Rebar found its way into everything - tractor wheel spokes, the PowerCube frame, and even the FeF mailbox post.
 
 ![Tractor wheels with rebar spokes](2021-09-ose-lifetrac-with-wheels.jpg "LifeTrac tractor with welded steel wheels, rebar spokes, and a hydraulic drivetrain input")

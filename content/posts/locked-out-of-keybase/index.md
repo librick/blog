@@ -7,6 +7,7 @@ ShowToc: false
 ---
 
 ## Keybase
+
 I locked myself out of Keybase 🦝
 If you get a message from [juniperspring](https://keybase.io/juniperspring) on Keybase, don't trust it.
 See my GitHub gist for more info: [https://gist.github.com/librick/8070876676dc02c83fea756fb78dd768](https://gist.github.com/librick/8070876676dc02c83fea756fb78dd768).
