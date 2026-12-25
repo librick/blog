@@ -14,7 +14,9 @@ except ImportError:
 DELIMITER = "---"
 HTML_TAG_PATTERN = re.compile(r"<\s*/?\s*([a-zA-Z][a-zA-Z0-9-]*)")
 PERMITTED_HTML_TAGS = ("br",)
-PLAIN_TEXT_URL_PATTERN = re.compile(r"(?:https?://|ftp://|\bwww\.)\S", re.IGNORECASE)
+PLAIN_TEXT_WEB_URL_PATTERN = re.compile(r"https?://\S", re.IGNORECASE)
+PLAIN_TEXT_FTP_URL_PATTERN = re.compile(r"ftp://\S", re.IGNORECASE)
+PLAIN_TEXT_WWW_HOSTNAME_PATTERN = re.compile(r"\bwww\.\S", re.IGNORECASE)
 CURLY_SINGLE_QUOTE_PATTERN = re.compile("[\u2018\u2019]")
 CURLY_DOUBLE_QUOTE_PATTERN = re.compile("[\u201c\u201d]")
 ABSOLUTE_INTERNAL_URL_PATTERN = re.compile(
@@ -79,6 +81,19 @@ def link_texts(tokens):
             if inner.type in ("text", "code_inline"):
                 text += inner.content
         yield child, text, line
+
+
+def lines_where_unlinked_text_matches(tokens, pattern):
+    lines = []
+    link_depth = 0
+    for child, line in inline_children(tokens):
+        if child.type == "link_open":
+            link_depth += 1
+        elif child.type == "link_close":
+            link_depth -= 1
+        elif child.type == "text" and link_depth == 0 and pattern.search(child.content):
+            lines.append(line)
+    return sorted(set(lines))
 
 
 def heading_texts(tokens):
@@ -202,21 +217,18 @@ def forbid_autolinks(tokens):
 
 
 @rule
-def forbid_plain_text_urls(tokens):
-    lines = []
-    link_depth = 0
-    for child, line in inline_children(tokens):
-        if child.type == "link_open":
-            link_depth += 1
-        elif child.type == "link_close":
-            link_depth -= 1
-        elif (
-            child.type == "text"
-            and link_depth == 0
-            and PLAIN_TEXT_URL_PATTERN.search(child.content)
-        ):
-            lines.append(line)
-    return sorted(set(lines))
+def forbid_plain_text_web_urls(tokens):
+    return lines_where_unlinked_text_matches(tokens, PLAIN_TEXT_WEB_URL_PATTERN)
+
+
+@rule
+def forbid_plain_text_ftp_urls(tokens):
+    return lines_where_unlinked_text_matches(tokens, PLAIN_TEXT_FTP_URL_PATTERN)
+
+
+@rule
+def forbid_plain_text_www_hostnames(tokens):
+    return lines_where_unlinked_text_matches(tokens, PLAIN_TEXT_WWW_HOSTNAME_PATTERN)
 
 
 @rule
