@@ -269,6 +269,18 @@ def require_blank_line_between_code_block_and_list(tokens):
     ]
 
 
+@rule
+def require_blank_line_between_paragraph_and_code_block(tokens):
+    return [
+        line
+        for index, line in block_indexes_directly_before(
+            tokens, ("fence", "code_block")
+        )
+        if tokens[index].type == "paragraph_open"
+        and not is_image_paragraph(tokens, index)
+    ]
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-markdown.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
