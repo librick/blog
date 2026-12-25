@@ -228,6 +228,11 @@ def require_blank_line_between_list_and_paragraph(tokens):
     return lines_without_blank_line_between(tokens, is_list, is_text_paragraph)
 
 
+@rule
+def require_blank_line_between_paragraph_and_list(tokens):
+    return lines_without_blank_line_between(tokens, is_text_paragraph, is_list)
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-markdown.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
