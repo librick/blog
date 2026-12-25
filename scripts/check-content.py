@@ -17,6 +17,12 @@ PERMITTED_HTML_TAGS = ("br",)
 PLAIN_TEXT_WEB_URL_PATTERN = re.compile(r"https?://\S", re.IGNORECASE)
 PLAIN_TEXT_FTP_URL_PATTERN = re.compile(r"ftp://\S", re.IGNORECASE)
 PLAIN_TEXT_WWW_HOSTNAME_PATTERN = re.compile(r"\bwww\.\S", re.IGNORECASE)
+PLAIN_TEXT_EMAIL_ADDRESS_PATTERN = re.compile(
+    r"(?<![^\s(~*_'\"])[A-Za-z0-9][A-Za-z0-9.!#$%&'*+/=?^_`{|}~-]*@"
+    r"[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?"
+    r"(?:\.[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?)+"
+    r"(?![A-Za-z0-9_-])"
+)
 CURLY_SINGLE_QUOTE_PATTERN = re.compile("[\u2018\u2019]")
 CURLY_DOUBLE_QUOTE_PATTERN = re.compile("[\u201c\u201d]")
 ABSOLUTE_INTERNAL_URL_PATTERN = re.compile(
@@ -229,6 +235,11 @@ def forbid_plain_text_ftp_urls(tokens):
 @rule
 def forbid_plain_text_www_hostnames(tokens):
     return lines_where_unlinked_text_matches(tokens, PLAIN_TEXT_WWW_HOSTNAME_PATTERN)
+
+
+@rule
+def forbid_plain_text_email_addresses(tokens):
+    return lines_where_unlinked_text_matches(tokens, PLAIN_TEXT_EMAIL_ADDRESS_PATTERN)
 
 
 @rule
