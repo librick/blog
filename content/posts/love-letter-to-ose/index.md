@@ -82,7 +82,7 @@ it was assembled completely on-site at the FeF workshop.
 #### LifeTrac Frame
 
 ![Tractor bearings and axles](2021-09-ose-lifetrac-axle.jpg "LifeTrac tractor frame with bearings and axles")
-![Tractor wheel axel](2021-09-ose-lifetrac-bearings.jpg "Close-up of a wheel axle and its supporting bearings")
+![Tractor wheel axle](2021-09-ose-lifetrac-bearings.jpg "Close-up of a wheel axle and its supporting bearings")
 ![Tractor frame and winch](2021-09-ose-lifetrac-frame-and-winch.jpg "Aligning the central axle with the bearings required plenty of brute-force strength, using a winch to hold the weight")
 
 #### LifeTrac Wheels
