@@ -3,7 +3,7 @@
   <div class="bio-cols">
     {{- with resources.Get "images/profile.png" }}
     {{- with .Process "fill 240x240 webp" }}
-    <img id="profile" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" />
+    <img id="profile" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Profile picture" />
     {{- end }}
     {{- else }}
     {{- errorf "missing profile image: assets/images/profile.png" }}
