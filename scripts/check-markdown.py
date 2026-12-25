@@ -74,6 +74,15 @@ def require_blank_line_between_heading_and_list(tokens):
     ]
 
 
+@rule
+def require_blank_line_between_heading_and_heading(tokens):
+    return [
+        line
+        for block, line in blocks_directly_after_headings(tokens)
+        if block.type == "heading_open"
+    ]
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-markdown.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
