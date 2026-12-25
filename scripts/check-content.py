@@ -242,12 +242,23 @@ def forbid_curly_double_quotes(tokens):
 
 
 @rule
-def forbid_underscore_emphasis(tokens):
+def forbid_underscores_for_em(tokens):
     return sorted(
         {
             line
             for child, line in inline_children(tokens)
-            if child.type in ("em_open", "strong_open") and child.markup.startswith("_")
+            if child.type == "em_open" and child.markup == "_"
+        }
+    )
+
+
+@rule
+def forbid_underscores_for_strong(tokens):
+    return sorted(
+        {
+            line
+            for child, line in inline_children(tokens)
+            if child.type == "strong_open" and child.markup == "__"
         }
     )
 
