@@ -16,6 +16,16 @@ markup:
     highlight:
         noClasses: false
 
+outputFormats:
+    version:
+        mediaType: 'text/plain'
+        baseName: 'version'
+        isPlainText: true
+        notAlternative: true
+
+outputs:
+    home: ['html', 'rss', 'version']
+
 # See: https://github.com/adityatelange/hugo-PaperMod/wiki/Variables#site-variables-under-params
 params:
     author: "Eric McDonald"
