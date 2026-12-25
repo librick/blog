@@ -107,6 +107,7 @@ Formik then uses that name to update its `formik.values` and `formik.touched` ob
     name="title"
 />
 ```
+
 Formik also uses the name of the input ("title") to correlate the value taken from
 the input's `change` event with the values in Formik's state.
 
@@ -246,6 +247,7 @@ const handleChange = useEventCallback<FormikHandlers['handleChange']>(
 );
 
 ```
+
 Both of these implementations are just thin wrappers around other functions:
 - `handleChange` wraps `executeChange`
 - `handleBlur` wraps `executeBlur`
@@ -318,6 +320,7 @@ const executeChange = React.useCallback(
   [setFieldValue, state.values]
 );
 ```
+
 Some things to note:
 - Given an object, Formik will parse `event.target` and `event.currentTarget` 
 - While there are various cases for parsing the event value based on its `type`,
@@ -378,6 +381,7 @@ interface FocusEvent<Target = Element, RelatedTarget = Element> extends Syntheti
     target: EventTarget & Target;
 }
 ```
+
 Both extend from `SyntheticEvent`, defined as:
 
 ```ts
@@ -394,6 +398,7 @@ const event: React.ChangeEvent<HTMLInputElement> = {
   },
 } as React.ChangeEvent<HTMLInputElement>;
 ```
+
 We use the explicit cast to `React.ChangeEvent<HTMLInputElement>` because
 otherwise we would have to specify a few dozen properties of `HTMLInputElement` as properties of `target`.
 
@@ -415,6 +420,7 @@ val = /number|range/.test(type)
   // (or event.currentTarget.value)
   : value;
 ```
+
 Technically, the string "undefined" doesn't match `/number|range/` or `/checkbox/`,
 so this will be evaluated as `val = value`. In practice, this is ungodly hacky
 and dependent on specific Formik internals. You might be better off manually
@@ -444,6 +450,7 @@ export function createPseudoChangeEvent<T>(value: T): React.ChangeEvent<any> {
   return event as React.ChangeEvent<any>;
 }
 ```
+
 Then inside your component, when you want to express to the outside world
 (e.g., to Formik) that your value has changed, you could create a new "pseudo" `change` event,
 and invoke your component's `onChange` callback with this event.

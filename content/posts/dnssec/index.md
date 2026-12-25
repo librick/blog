@@ -16,6 +16,7 @@ Running `dig juniperspring.xyz dnskey` returns two records:
 juniperspring.xyz.  3316    IN  DNSKEY  256 3 13 SGjhjkfPUdkl+lMIVSh0m/VBULv8dzacEjLi8F9ykoCTDxFYPMQQpYv+ mOPkEMdbFuoS11uZn7gijI4d/BMMjw==
 juniperspring.xyz.  3316    IN  DNSKEY  257 3 13 T428PVvB2uqJg1NaUXEoh+9lt1jbwx1Dqqu1had5cp7R48NEiGcTZlg8 +wdzDtnQrJosM+2G8fCrxnKJxYNJoQ==
 ```
+
 Each DNSKEY record has the "Zone Key" flag set, yielding 256. The DNSKEY record containing the KSK public key additionally has the "Secure Entry Point" flag set, yielding 257. Thus the above entries (from top to bottom) represent the ZSK public key and KSK public key, respectively.
 
 The number 13 in this context represents the signature algorithm, specifically ECDSA Curve P-256 with SHA-256 (`ECDSAP256SHA256`)[^3]. Curve P-256 is also known as secp256r1; P-256 is the name given by NIST.
@@ -51,6 +52,7 @@ Looking at the base64 strings from the two DNSKEY records, we have:
 SGjhjkfPUdkl+lMIVSh0m/VBULv8dzacEjLi8F9ykoCTDxFYPMQQpYv+ mOPkEMdbFuoS11uZn7gijI4d/BMMjw==
 T428PVvB2uqJg1NaUXEoh+9lt1jbwx1Dqqu1had5cp7R48NEiGcTZlg8 +wdzDtnQrJosM+2G8fCrxnKJxYNJoQ==
 ```
+
 I convert these strings to hex with JavaScript:
 
 ```js
@@ -60,6 +62,7 @@ let b64ToHex = (b64) => [...atob(b64)].map(c=> c.charCodeAt(0).toString(16).padS
 b64ToHex(zsk) // '4868e18e47cf51d925fa53085528749bf54150bbfc77369c1232e2f05f729280930f11583cc410a58bfe98e3e410c75b16ea12d75b999fb8228c8e1dfc130c8f'
 b64ToHex(ksk) // '4f8dbc3d5bc1daea8983535a51712887ef65b758dbc31d43aaabb585a779729ed1e3c34488671366583cfb07730ed9d0ac9a2c33ed86f1f0abc67289c58349a1'
 ```
+
 Each of the resulting hex strings is 128 chars (64 bytes) long and does not contain a 0x04 prefix byte, consistent with the format of uncompressed ECDSA P-256 public keys.
 
 ## DNSSEC and Namecheap
