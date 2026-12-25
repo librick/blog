@@ -541,12 +541,21 @@ def require_tags_uses_inline_form(frontmatter):
 
 
 @rule
-def require_exactly_one_space_between_tags_items(frontmatter):
+def forbid_whitespace_before_tags_commas(frontmatter):
     return lines_where_tags_segments(
         frontmatter,
-        lambda segments: (
-            any(has_trailing_whitespace(segment) for segment in segments[:-1])
-            or any(leading_whitespace(segment) != " " for segment in segments[1:])
+        lambda segments: any(
+            has_trailing_whitespace(segment) for segment in segments[:-1]
+        ),
+    )
+
+
+@rule
+def require_exactly_one_space_after_tags_commas(frontmatter):
+    return lines_where_tags_segments(
+        frontmatter,
+        lambda segments: any(
+            leading_whitespace(segment) != " " for segment in segments[1:]
         ),
     )
 
