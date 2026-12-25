@@ -101,6 +101,15 @@ def require_blank_line_between_heading_and_code_block(tokens):
     ]
 
 
+@rule
+def require_blank_line_between_heading_and_blockquote(tokens):
+    return [
+        line
+        for block, line in blocks_directly_after_headings(tokens)
+        if block.type == "blockquote_open"
+    ]
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-markdown.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
