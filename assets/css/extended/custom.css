@@ -9,8 +9,8 @@
 @font-face {
     font-family: 'Averia Libre Logo';
     font-style:  normal;
-    font-weight: 400;
-    src: url('/fonts/AveriaLibre-Regular-Logo.woff2') format('woff2');
+    font-weight: 700;
+    src: url('/fonts/AveriaLibre-Bold-Logo.woff2') format('woff2');
 }
 
 :root {
