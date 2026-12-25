@@ -238,6 +238,11 @@ def require_blank_line_between_list_and_blockquote(tokens):
     return lines_without_blank_line_between(tokens, is_list, is_blockquote)
 
 
+@rule
+def require_blank_line_between_blockquote_and_list(tokens):
+    return lines_without_blank_line_between(tokens, is_blockquote, is_list)
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-markdown.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
