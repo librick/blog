@@ -183,6 +183,12 @@ def accepted_words():
         return frozenset(line.strip() for line in file if line.strip())
 
 
+def accepted_forms(word):
+    if word.islower():
+        return {word, word.capitalize(), word.upper()}
+    return {word, word.upper()}
+
+
 def prose_texts(tokens):
     for child, line in inline_children(tokens):
         if child.type == "text":
@@ -449,6 +455,20 @@ def forbid_unknown_words(tokens):
             line
             for word, line in prose_words(tokens)
             if word.lower() not in accepted and not is_dictionary_word(word)
+        }
+    )
+
+
+@rule
+def forbid_miscapitalized_words(tokens):
+    forms = {}
+    for word in accepted_words():
+        forms.setdefault(word.lower(), set()).update(accepted_forms(word))
+    return sorted(
+        {
+            line
+            for word, line in prose_words(tokens)
+            if word.lower() in forms and word not in forms[word.lower()]
         }
     )
 
