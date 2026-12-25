@@ -49,36 +49,46 @@ def first_line(token):
     return token.map[0] + 1
 
 
-def block_indexes_directly_after_headings(tokens):
-    for index, token in enumerate(tokens[:-3]):
-        block = tokens[index + 3]
-        if token.type == "heading_open" and block.map and block.map[0] == token.map[1]:
-            yield index + 3, first_line(token)
-
-
-def previous_sibling_index(tokens, index):
-    level = tokens[index].level
-    for previous_index in range(index - 1, -1, -1):
-        previous = tokens[previous_index]
-        if previous.level < level:
-            return None
-        if previous.level == level and previous.nesting >= 0:
-            return previous_index
-    return None
-
-
-def block_indexes_directly_before(tokens, types):
+def adjacent_block_indexes(tokens):
+    last_index_at_level = {}
+    last_line = None
     for index, token in enumerate(tokens):
-        if token.type not in types:
-            continue
-        previous_index = previous_sibling_index(tokens, index)
-        last_line = next((t.map[1] for t in reversed(tokens[:index]) if t.map), None)
-        if previous_index is not None and last_line == token.map[0]:
-            yield previous_index, first_line(token)
+        if token.type != "inline" and token.nesting >= 0:
+            previous_index = last_index_at_level.get(token.level)
+            if previous_index is not None and token.map and last_line == token.map[0]:
+                yield previous_index, index
+            last_index_at_level[token.level] = index
+        if token.nesting != 0:
+            for level in [
+                level for level in last_index_at_level if level > token.level
+            ]:
+                del last_index_at_level[level]
+        if token.map:
+            last_line = token.map[1]
 
 
-def block_indexes_directly_before_headings(tokens):
-    return block_indexes_directly_before(tokens, ("heading_open",))
+def lines_without_blank_line_between(tokens, is_first, is_second):
+    return [
+        first_line(tokens[second])
+        for first, second in adjacent_block_indexes(tokens)
+        if is_first(tokens, first) and is_second(tokens, second)
+    ]
+
+
+def has_type(*types):
+    def predicate(tokens, index):
+        return tokens[index].type in types
+
+    return predicate
+
+
+is_heading = has_type("heading_open")
+is_list = has_type("bullet_list_open", "ordered_list_open")
+is_table = has_type("table_open")
+is_code_block = has_type("fence", "code_block")
+is_blockquote = has_type("blockquote_open")
+is_horizontal_rule = has_type("hr")
+is_html_block = has_type("html_block")
 
 
 def is_image_paragraph(tokens, index):
@@ -92,193 +102,110 @@ def is_image_paragraph(tokens, index):
     )
 
 
+def is_text_paragraph(tokens, index):
+    return tokens[index].type == "paragraph_open" and not is_image_paragraph(
+        tokens, index
+    )
+
+
 @rule
 def require_blank_line_between_heading_and_paragraph(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_after_headings(tokens)
-        if tokens[index].type == "paragraph_open"
-        and not is_image_paragraph(tokens, index)
-    ]
+    return lines_without_blank_line_between(tokens, is_heading, is_text_paragraph)
 
 
 @rule
 def require_blank_line_between_heading_and_list(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_after_headings(tokens)
-        if tokens[index].type in ("bullet_list_open", "ordered_list_open")
-    ]
+    return lines_without_blank_line_between(tokens, is_heading, is_list)
 
 
 @rule
 def require_blank_line_between_heading_and_heading(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_after_headings(tokens)
-        if tokens[index].type == "heading_open"
-    ]
+    return lines_without_blank_line_between(tokens, is_heading, is_heading)
 
 
 @rule
 def require_blank_line_between_heading_and_table(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_after_headings(tokens)
-        if tokens[index].type == "table_open"
-    ]
+    return lines_without_blank_line_between(tokens, is_heading, is_table)
 
 
 @rule
 def require_blank_line_between_heading_and_code_block(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_after_headings(tokens)
-        if tokens[index].type in ("fence", "code_block")
-    ]
+    return lines_without_blank_line_between(tokens, is_heading, is_code_block)
 
 
 @rule
 def require_blank_line_between_heading_and_blockquote(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_after_headings(tokens)
-        if tokens[index].type == "blockquote_open"
-    ]
+    return lines_without_blank_line_between(tokens, is_heading, is_blockquote)
 
 
 @rule
 def require_blank_line_between_heading_and_image(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_after_headings(tokens)
-        if is_image_paragraph(tokens, index)
-    ]
+    return lines_without_blank_line_between(tokens, is_heading, is_image_paragraph)
 
 
 @rule
 def require_blank_line_between_heading_and_horizontal_rule(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_after_headings(tokens)
-        if tokens[index].type == "hr"
-    ]
+    return lines_without_blank_line_between(tokens, is_heading, is_horizontal_rule)
 
 
 @rule
 def require_blank_line_between_heading_and_html_block(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_after_headings(tokens)
-        if tokens[index].type == "html_block"
-    ]
+    return lines_without_blank_line_between(tokens, is_heading, is_html_block)
 
 
 @rule
 def require_blank_line_between_paragraph_and_heading(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_before_headings(tokens)
-        if tokens[index].type == "paragraph_open"
-        and not is_image_paragraph(tokens, index)
-    ]
+    return lines_without_blank_line_between(tokens, is_text_paragraph, is_heading)
 
 
 @rule
 def require_blank_line_between_image_and_heading(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_before_headings(tokens)
-        if is_image_paragraph(tokens, index)
-    ]
+    return lines_without_blank_line_between(tokens, is_image_paragraph, is_heading)
 
 
 @rule
 def require_blank_line_between_list_and_heading(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_before_headings(tokens)
-        if tokens[index].type in ("bullet_list_open", "ordered_list_open")
-    ]
+    return lines_without_blank_line_between(tokens, is_list, is_heading)
 
 
 @rule
 def require_blank_line_between_table_and_heading(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_before_headings(tokens)
-        if tokens[index].type == "table_open"
-    ]
+    return lines_without_blank_line_between(tokens, is_table, is_heading)
 
 
 @rule
 def require_blank_line_between_code_block_and_heading(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_before_headings(tokens)
-        if tokens[index].type in ("fence", "code_block")
-    ]
+    return lines_without_blank_line_between(tokens, is_code_block, is_heading)
 
 
 @rule
 def require_blank_line_between_blockquote_and_heading(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_before_headings(tokens)
-        if tokens[index].type == "blockquote_open"
-    ]
+    return lines_without_blank_line_between(tokens, is_blockquote, is_heading)
 
 
 @rule
 def require_blank_line_between_horizontal_rule_and_heading(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_before_headings(tokens)
-        if tokens[index].type == "hr"
-    ]
+    return lines_without_blank_line_between(tokens, is_horizontal_rule, is_heading)
 
 
 @rule
 def require_blank_line_between_html_block_and_heading(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_before_headings(tokens)
-        if tokens[index].type == "html_block"
-    ]
+    return lines_without_blank_line_between(tokens, is_html_block, is_heading)
 
 
 @rule
 def require_blank_line_between_list_and_code_block(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_before(
-            tokens, ("fence", "code_block")
-        )
-        if tokens[index].type in ("bullet_list_open", "ordered_list_open")
-    ]
+    return lines_without_blank_line_between(tokens, is_list, is_code_block)
 
 
 @rule
 def require_blank_line_between_code_block_and_list(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_before(
-            tokens, ("bullet_list_open", "ordered_list_open")
-        )
-        if tokens[index].type in ("fence", "code_block")
-    ]
+    return lines_without_blank_line_between(tokens, is_code_block, is_list)
 
 
 @rule
 def require_blank_line_between_paragraph_and_code_block(tokens):
-    return [
-        line
-        for index, line in block_indexes_directly_before(
-            tokens, ("fence", "code_block")
-        )
-        if tokens[index].type == "paragraph_open"
-        and not is_image_paragraph(tokens, index)
-    ]
+    return lines_without_blank_line_between(tokens, is_text_paragraph, is_code_block)
 
 
 def parse_arguments(arguments):
