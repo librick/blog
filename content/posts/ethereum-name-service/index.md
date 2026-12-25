@@ -14,6 +14,7 @@ The ENS entry expires on June 6, 2027. Hopefully I have reason to update it befo
 ~ Eric 🌱❤️
 
 ## Appendix: ENS Transactions
+
 - `commit(…)`: [https://etherscan.io/tx/0xc57fddc1c2abff2819641fc869e8d57fd4b6b61700cdf9a74443fc64337d9237](https://etherscan.io/tx/0xc57fddc1c2abff2819641fc869e8d57fd4b6b61700cdf9a74443fc64337d9237)
 - `register(…)`: [https://etherscan.io/tx/0x24011d2162da9775553fa0b811e9571522557fa306dcd56bba2e6f428659b2d8](https://etherscan.io/tx/0x24011d2162da9775553fa0b811e9571522557fa306dcd56bba2e6f428659b2d8)
 

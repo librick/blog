@@ -143,6 +143,7 @@ I encourage anyone interested in OSE to reach out, contribute, and get involved.
 Thank you to everyone at OSE who made it a great September!
 
 ## Links and Additional Resources
+
 - [Marcin's TEDx talk from 2011](https://www.youtube.com/watch?v=S63Cy64p2lQ)
 - [OSE Summer X 2021](https://www.opensourceecology.org/summer-x-2021/)
 - [The Open Building Institute](https://www.openbuildinginstitute.org/)
