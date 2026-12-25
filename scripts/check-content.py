@@ -227,11 +227,20 @@ def require_archived_links_to_web_archive(tokens):
 
 
 @rule
-def forbid_autolinks(tokens):
+def forbid_url_autolinks(tokens):
     return [
         line
-        for child, line in inline_children(tokens)
-        if child.type == "link_open" and child.markup == "autolink"
+        for link, text, line in link_texts(tokens)
+        if link.markup == "autolink" and ":" in text
+    ]
+
+
+@rule
+def forbid_email_autolinks(tokens):
+    return [
+        line
+        for link, text, line in link_texts(tokens)
+        if link.markup == "autolink" and ":" not in text
     ]
 
 
