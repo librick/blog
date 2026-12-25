@@ -3,8 +3,6 @@ Personal blog, written with Hugo.
 [https://juniperspring.org](https://juniperspring.org)
 
 ## Developer Quickstart
-The content checks need [markdown-it-py](https://github.com/executablebooks/markdown-it-py) (`apt install python3-markdown-it` on Debian).
-
 ```bash
 pre-commit install
 pre-commit run --all-files
