@@ -19,7 +19,7 @@ I've probably fallen short on all counts. I hope it promotes discussion.
 ## Android Tablets, Rooting, and Ecosystems
 The head unit of my car is basically a glorified Android tablet.
 I used a paid service called [Honda Hack](https://www.autohack.org/) to root my head unit for $25.
-Apparently, you pay to access a web server which most likely serves a webkit exploit.
+Apparently, you pay to access a web server which most likely serves a WebKit exploit.
 I assume this is then chained with other Android exploits to achieve root. More on this later.
 
 I decided to publish my reverse engineering research for several additional reasons.
@@ -46,7 +46,7 @@ Cellular data is only one interface out of many others. The head unit supports B
 
 Last year, some Mazda cars were accidentally bricked by a radio station broadcast omitting file extensions: [https://arstechnica.com/cars/2022/02/radio-station-snafu-in-seattle-bricks-some-mazda-infotainment-systems/](https://arstechnica.com/cars/2022/02/radio-station-snafu-in-seattle-bricks-some-mazda-infotainment-systems/). That was an accident, not the work of a malicious actor. It demonstrates that cars are increasingly complex, and increasingly vulnerable to exploits.
 
-Consider Stagefright bugs. As I understand it, although it was published in 2015, [it affected several earlier Android versions, including 4.2.2](https://en.wikipedia.org/wiki/Stagefright_(bug)). As far as I know, my car's head unit has never been patched against Stagefright bugs. All it takes is a bug in one library (such as for HD radio image processing) and a widely-published exploit for something like this to be a big problem. I'm pretty sure the head unit is vulnerable to Stagefright exploits c. 2014, a host of webkit exploits, and a plethora of the several other Linux/Android exploits that surfaced between the launch of Android Jelly Bean 4.2.2 and when I bought my car. The same exploits that allow me to root the head unit are likely available to bad actors.
+Consider Stagefright bugs. As I understand it, although it was published in 2015, [it affected several earlier Android versions, including 4.2.2](https://en.wikipedia.org/wiki/Stagefright_(bug)). As far as I know, my car's head unit has never been patched against Stagefright bugs. All it takes is a bug in one library (such as for HD radio image processing) and a widely-published exploit for something like this to be a big problem. I'm pretty sure the head unit is vulnerable to Stagefright exploits c. 2014, a host of WebKit exploits, and a plethora of the several other Linux/Android exploits that surfaced between the launch of Android Jelly Bean 4.2.2 and when I bought my car. The same exploits that allow me to root the head unit are likely available to bad actors.
 
 ## Security Issues are Public Safety Issues
 Consider recent news involving teenagers breaking into Kia cars. Teenagers break into random stranger's Kias and go on joyrides. Then local news channels and police sensationalize Kia car break-ins or vilify bored teenagers. It seems like very few people actually demand recalls by Kia. A car that can be unlocked in the span of a TikTok video is a dangerous car; it's a public safety issue.
