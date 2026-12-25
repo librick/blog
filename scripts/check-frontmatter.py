@@ -397,10 +397,18 @@ def forbid_title_trailing_whitespace(frontmatter):
 
 
 @rule
-def forbid_title_ending_with_period_exclamation_point_or_question_mark(frontmatter):
-    return lines_where_text(
-        frontmatter, "title", lambda text: text.endswith((".", "!", "?"))
-    )
+def forbid_title_ending_with_period(frontmatter):
+    return lines_where_text(frontmatter, "title", lambda text: text.endswith("."))
+
+
+@rule
+def forbid_title_ending_with_exclamation_point(frontmatter):
+    return lines_where_text(frontmatter, "title", lambda text: text.endswith("!"))
+
+
+@rule
+def forbid_title_ending_with_question_mark(frontmatter):
+    return lines_where_text(frontmatter, "title", lambda text: text.endswith("?"))
 
 
 @rule
