@@ -21,6 +21,7 @@ INTERNAL_URL_PATTERN = re.compile(
 )
 SPACED_HYPHEN_PATTERN = re.compile(r"\s-+\s")
 SPACED_EN_DASH_PATTERN = re.compile("\\s\u2013+\\s")
+EM_DASH = "\u2014"
 
 RULES = []
 
@@ -252,6 +253,11 @@ def forbid_spaced_en_dashes_in_headings(tokens):
         for text, line in heading_texts(tokens)
         if SPACED_EN_DASH_PATTERN.search(text)
     ]
+
+
+@rule
+def forbid_em_dashes_in_headings(tokens):
+    return [line for text, line in heading_texts(tokens) if EM_DASH in text]
 
 
 def parse_arguments(arguments):
