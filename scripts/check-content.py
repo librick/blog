@@ -160,13 +160,17 @@ def forbid_duplicate_headings(tokens):
 
 
 @rule
-def require_code_block_language(tokens):
+def require_fenced_code_block_language(tokens):
     return [
         first_line(token)
         for token in tokens
-        if token.type == "code_block"
-        or (token.type == "fence" and token.info.strip() == "")
+        if token.type == "fence" and token.info.strip() == ""
     ]
+
+
+@rule
+def forbid_indented_code_blocks(tokens):
+    return [first_line(token) for token in tokens if token.type == "code_block"]
 
 
 @rule
