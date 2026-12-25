@@ -12,8 +12,7 @@ except ImportError:
     sys.exit(2)
 
 DELIMITER = "---"
-HTML_TAG_PATTERN = re.compile(r"<\s*/?\s*([a-zA-Z][a-zA-Z0-9-]*)")
-PERMITTED_HTML_TAGS = ("br",)
+HTML_TAG_PATTERN = re.compile(r"<\s*/?\s*[a-zA-Z]")
 PLAIN_TEXT_WEB_URL_PATTERN = re.compile(r"https?://\S", re.IGNORECASE)
 PLAIN_TEXT_FTP_URL_PATTERN = re.compile(r"ftp://\S", re.IGNORECASE)
 PLAIN_TEXT_WWW_HOSTNAME_PATTERN = re.compile(r"\bwww\.\S", re.IGNORECASE)
@@ -124,14 +123,11 @@ def forbid_level_one_headings(tokens):
 
 @rule
 def forbid_html_tags(tokens):
-    return sorted(
-        {
-            line
-            for token, line in html_tokens(tokens)
-            for tag in HTML_TAG_PATTERN.findall(token.content)
-            if tag.lower() not in PERMITTED_HTML_TAGS
-        }
-    )
+    return [
+        line
+        for token, line in html_tokens(tokens)
+        if HTML_TAG_PATTERN.search(token.content)
+    ]
 
 
 @rule
