@@ -19,6 +19,7 @@ CURLY_QUOTE_PATTERN = re.compile("[\u2018\u2019\u201c\u201d]")
 INTERNAL_URL_PATTERN = re.compile(
     r"(?:https?://(?:www\.)?juniperspring\.org(?:[/?#]|$)|/(?!/))", re.IGNORECASE
 )
+SPACED_HYPHEN_PATTERN = re.compile(r"\s-+\s")
 
 RULES = []
 
@@ -74,6 +75,17 @@ def link_texts(tokens):
             if inner.type in ("text", "code_inline"):
                 text += inner.content
         yield child, text, line
+
+
+def heading_texts(tokens):
+    for index, token in enumerate(tokens):
+        if token.type == "heading_open":
+            text = "".join(
+                child.content
+                for child in tokens[index + 1].children
+                if child.type == "text"
+            )
+            yield text, first_line(token)
 
 
 @rule
@@ -220,6 +232,15 @@ def forbid_hardcoded_internal_links(tokens):
         for child, line in inline_children(tokens)
         if child.type == "link_open"
         and INTERNAL_URL_PATTERN.match(child.attrs.get("href", ""))
+    ]
+
+
+@rule
+def forbid_spaced_hyphens_in_headings(tokens):
+    return [
+        line
+        for text, line in heading_texts(tokens)
+        if SPACED_HYPHEN_PATTERN.search(text)
     ]
 
 
