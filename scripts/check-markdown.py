@@ -56,6 +56,20 @@ def block_indexes_directly_after_headings(tokens):
             yield index + 3, first_line(token)
 
 
+def block_indexes_directly_before_headings(tokens):
+    for index, token in enumerate(tokens):
+        if token.type != "heading_open":
+            continue
+        for previous_index in range(index - 1, -1, -1):
+            previous = tokens[previous_index]
+            if previous.level == token.level and previous.nesting >= 0:
+                if previous.map and previous.map[1] == token.map[0]:
+                    yield previous_index, first_line(token)
+                break
+            if previous.level < token.level:
+                break
+
+
 def is_image_paragraph(tokens, index):
     if tokens[index].type != "paragraph_open":
         return False
@@ -146,6 +160,16 @@ def require_blank_line_between_heading_and_html_block(tokens):
         line
         for index, line in block_indexes_directly_after_headings(tokens)
         if tokens[index].type == "html_block"
+    ]
+
+
+@rule
+def require_blank_line_between_paragraph_and_heading(tokens):
+    return [
+        line
+        for index, line in block_indexes_directly_before_headings(tokens)
+        if tokens[index].type == "paragraph_open"
+        and not is_image_paragraph(tokens, index)
     ]
 
 
