@@ -55,7 +55,17 @@ def adjacent_block_indexes(tokens):
     for index, token in enumerate(tokens):
         if token.type != "inline" and token.nesting >= 0:
             previous_index = last_index_at_level.get(token.level)
-            if previous_index is not None and token.map and last_line == token.map[0]:
+            parent_index = last_index_at_level.get(token.level - 1)
+            in_list_item = (
+                parent_index is not None
+                and tokens[parent_index].type == "list_item_open"
+            )
+            if (
+                previous_index is not None
+                and not in_list_item
+                and token.map
+                and last_line == token.map[0]
+            ):
                 yield previous_index, index
             last_index_at_level[token.level] = index
         if token.nesting != 0:
