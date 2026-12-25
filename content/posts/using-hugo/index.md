@@ -5,6 +5,7 @@ description: "Migrating the blog from Gatsby to Hugo"
 tags: ["Blog", "Continuous Integration", "Node.js", "Hugo", "Gatsby"]
 ---
 ![Hugo](hugo-logo-wide.svg "Switching to Hugo from Gatsby")
+
 ## I Switched to Hugo
 
 This blog used to use Gatsby. Now it uses Hugo.
