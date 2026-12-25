@@ -123,6 +123,19 @@ class Frontmatter:
     entries: tuple
 
 
+@dataclass(frozen=True)
+class TitleWord:
+    text: str
+    is_first: bool
+    is_last: bool
+    follows_colon: bool
+    previous_text: Optional[str]
+
+    @property
+    def is_edge(self):
+        return self.is_first or self.is_last or self.follows_colon
+
+
 def rule(function):
     RULES.append(function)
     return function
@@ -293,9 +306,11 @@ def comparable(text):
 def title_words(text):
     tokens = text.split(" ")
     return [
-        (
+        TitleWord(
             token.strip(TITLE_WORD_PUNCTUATION),
-            index in (0, len(tokens) - 1) or tokens[index - 1].endswith(":"),
+            index == 0,
+            index == len(tokens) - 1,
+            index > 0 and tokens[index - 1].endswith(":"),
             tokens[index - 1].strip(TITLE_WORD_PUNCTUATION) if index else None,
         )
         for index, token in enumerate(tokens)
@@ -313,45 +328,65 @@ def is_kept_as_written(word):
     )
 
 
-def is_mid_title_word_in(word, is_edge, word_list):
-    return not is_edge and word.lower() in word_list
+def is_lowercase_chicago_word(word):
+    return not is_kept_as_written(word.text) and not word.text[0].isupper()
+
+
+def is_mid_title_word_in(word, word_list):
+    return not word.is_edge and word.text.lower() in word_list
 
 
 def has_lowercase_chicago_major_word(text):
     return any(
-        not is_kept_as_written(word)
-        and not is_mid_title_word_in(
-            word, is_edge, CHICAGO_LOWERCASE_WORDS + CHICAGO_AMBIGUOUS_WORDS
-        )
-        and not word[0].isupper()
-        for word, is_edge, _ in title_words(text)
+        is_lowercase_chicago_word(word)
+        and word.text.lower() not in CHICAGO_LOWERCASE_WORDS + CHICAGO_AMBIGUOUS_WORDS
+        for word in title_words(text)
+    )
+
+
+def has_lowercase_chicago_first_word(text):
+    return any(
+        word.is_first and is_lowercase_chicago_word(word) for word in title_words(text)
+    )
+
+
+def has_lowercase_chicago_last_word(text):
+    return any(
+        word.is_last and is_lowercase_chicago_word(word) for word in title_words(text)
+    )
+
+
+def has_lowercase_chicago_word_after_colon(text):
+    return any(
+        word.follows_colon and is_lowercase_chicago_word(word)
+        for word in title_words(text)
     )
 
 
 def has_capitalized_chicago_minor_word(text):
     return any(
-        not is_kept_as_written(word)
-        and is_mid_title_word_in(word, is_edge, CHICAGO_LOWERCASE_WORDS)
-        and word != word.lower()
-        for word, is_edge, _ in title_words(text)
+        not is_kept_as_written(word.text)
+        and is_mid_title_word_in(word, CHICAGO_LOWERCASE_WORDS)
+        and word.text != word.text.lower()
+        for word in title_words(text)
     )
 
 
 def has_unreviewed_chicago_ambiguous_word(text):
     return any(
-        not is_kept_as_written(word)
-        and is_mid_title_word_in(word, is_edge, CHICAGO_AMBIGUOUS_WORDS)
-        and f"{previous_word} {word}" not in TITLE_CASE_DECISIONS
-        for word, is_edge, previous_word in title_words(text)
+        not is_kept_as_written(word.text)
+        and is_mid_title_word_in(word, CHICAGO_AMBIGUOUS_WORDS)
+        and f"{word.previous_text} {word.text}" not in TITLE_CASE_DECISIONS
+        for word in title_words(text)
     )
 
 
 def has_unreviewed_chicago_hyphenated_word(text):
     return any(
-        not is_kept_as_written(word)
-        and "-" in word
-        and word not in TITLE_CASE_DECISIONS
-        for word, _, _ in title_words(text)
+        not is_kept_as_written(word.text)
+        and "-" in word.text
+        and word.text not in TITLE_CASE_DECISIONS
+        for word in title_words(text)
     )
 
 
@@ -425,6 +460,23 @@ def forbid_title_escape_sequences_other_than_quote_and_backslash(frontmatter):
 @rule
 def require_chicago_title_major_words_capitalized(frontmatter):
     return lines_where_text(frontmatter, "title", has_lowercase_chicago_major_word)
+
+
+@rule
+def require_chicago_title_first_word_capitalized(frontmatter):
+    return lines_where_text(frontmatter, "title", has_lowercase_chicago_first_word)
+
+
+@rule
+def require_chicago_title_last_word_capitalized(frontmatter):
+    return lines_where_text(frontmatter, "title", has_lowercase_chicago_last_word)
+
+
+@rule
+def require_chicago_title_word_after_colon_capitalized(frontmatter):
+    return lines_where_text(
+        frontmatter, "title", has_lowercase_chicago_word_after_colon
+    )
 
 
 @rule
