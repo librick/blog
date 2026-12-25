@@ -561,11 +561,20 @@ def require_exactly_one_space_after_tags_commas(frontmatter):
 
 
 @rule
-def forbid_padding_inside_tags_brackets(frontmatter):
+def forbid_padding_after_tags_opening_bracket(frontmatter):
     return lines_where_value(
         frontmatter,
         "tags",
-        lambda value: is_inline_list(value) and value[1:-1] != value[1:-1].strip(),
+        lambda value: is_inline_list(value) and has_leading_whitespace(value[1:-1]),
+    )
+
+
+@rule
+def forbid_padding_before_tags_closing_bracket(frontmatter):
+    return lines_where_value(
+        frontmatter,
+        "tags",
+        lambda value: is_inline_list(value) and has_trailing_whitespace(value[1:-1]),
     )
 
 
