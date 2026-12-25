@@ -10,6 +10,7 @@ tags: ["Blog", "Continuous Integration", "Node.js", "Hugo", "Gatsby"]
 This blog used to use Gatsby. Now it uses Hugo.
 
 ## What I like about Hugo
+
 ### Themes
 
 Hugo has an open ecosystem of really well-written and maintained themes.
@@ -53,6 +54,7 @@ While I eventually encountered timeout errors (apparently due to timeouts while 
 I liked that I could simply commit to main and see updates online in minutes.
 
 ## What I didn't like about Gatsby
+
 ### Node.js and Updates
 
 Most of the issues I had with Gatsby were issues with npm packages and Node.js.

@@ -25,6 +25,7 @@ is enough to satisfy Formik's interface, and conclude with a few thoughts on usi
 in general and why I'll probably look elsewhere for my next big project.
 
 ## Exploring Formik, Formik's API, and Events 
+
 ### Brief Introduction to Formik 
 
 Formik provides a convenient way to wire up native HTML input elements to Formik forms.
