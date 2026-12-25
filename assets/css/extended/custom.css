@@ -424,8 +424,10 @@ div.bio-cols {
 	align-items: center;
 	column-gap: var(--gap);
 }
-div.bio-cols img#profile {
+div.bio-cols > a {
 	grid-area: photo;
+}
+div.bio-cols img#profile {
 	width: 5rem;
 	height: 5rem;
 	object-fit: cover;

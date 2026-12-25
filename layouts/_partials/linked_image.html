@@ -1,0 +1,9 @@
+{{- $params := . }}
+{{- with resources.Get $params.path }}
+{{- $display := .Process $params.process -}}
+<a href="{{ .RelPermalink }}"><img
+  {{- with $params.id }} id="{{ . }}"{{ end }} src="{{ $display.RelPermalink }}" width="{{ $display.Width }}" height="{{ $display.Height }}" alt="{{ $params.alt }}"
+  {{- with $params.style }} style="{{ . | safeCSS }}"{{ end }}></a>
+{{- else }}
+{{- errorf "missing image: assets/%s" $params.path }}
+{{- end -}}

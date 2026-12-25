@@ -1,13 +1,7 @@
 {{- with site.Params.homeInfoParams }}
 <article class="first-entry home-info">
   <div class="bio-cols">
-    {{- with resources.Get "images/profile.png" }}
-    {{- with .Process "fill 240x240 webp" }}
-    <img id="profile" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="Profile picture" />
-    {{- end }}
-    {{- else }}
-    {{- errorf "missing profile image: assets/images/profile.png" }}
-    {{- end }}
+    {{ partial "linked_image.html" (dict "path" "images/profile.png" "process" "fill 240x240 webp" "alt" "Profile picture" "id" "profile") }}
     <div class="home-name">{{ .Title }}</div>
     {{- with .Roles }}
     <ul class="home-roles" role="list">
