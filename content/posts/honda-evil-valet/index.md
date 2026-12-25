@@ -38,7 +38,7 @@ Beyond the update process, the most useful work has been on apk-rebuilder[^5]. I
 
 This also serves an important role because we can't publish actual Honda source code. We publish a function that takes in an update file (that we don't host) and spits out Honda .smali code, image assets, etc. The resulting output follows a clear directory structure that can be referenced in documentation without actually uploading the sensitive files themselves.
 
-## Outstanding Work - A Call for Contributors
+## Outstanding Work: A Call for Contributors
 
 There are a few outstanding things that would be nice to have.
 
