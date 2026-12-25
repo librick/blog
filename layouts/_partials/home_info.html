@@ -1,7 +1,13 @@
 {{- with site.Params.homeInfoParams }}
 <article class="first-entry home-info">
   <div class="bio-cols">
-    <img id="profile" src="/images/profile.png" alt="" />
+    {{- with resources.Get "images/profile.png" }}
+    {{- with .Process "fill 240x240 webp" }}
+    <img id="profile" src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="" />
+    {{- end }}
+    {{- else }}
+    {{- errorf "missing profile image: assets/images/profile.png" }}
+    {{- end }}
     <div class="home-name">{{ .Title }}</div>
     {{- with .Roles }}
     <ul class="home-roles" role="list">
