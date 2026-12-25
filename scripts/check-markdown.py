@@ -42,7 +42,7 @@ def without_frontmatter(text):
 
 
 def parse(text):
-    return MarkdownIt("commonmark").parse(without_frontmatter(text))
+    return MarkdownIt("commonmark").enable("table").parse(without_frontmatter(text))
 
 
 def first_line(token):
@@ -80,6 +80,15 @@ def require_blank_line_between_heading_and_heading(tokens):
         line
         for block, line in blocks_directly_after_headings(tokens)
         if block.type == "heading_open"
+    ]
+
+
+@rule
+def require_blank_line_between_heading_and_table(tokens):
+    return [
+        line
+        for block, line in blocks_directly_after_headings(tokens)
+        if block.type == "table_open"
     ]
 
 
