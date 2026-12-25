@@ -38,41 +38,38 @@ The month was divided into five separate projects. In the span of a month, we pu
 
 ### Seed Eco-Home
 September started with the Seed Eco-Home, a modular home design built from individual panels to be assembled like a Lego set.
-<br><br>
-[OSE Wiki: Seed Eco-Home](https://wiki.opensourceecology.org/wiki/Seed_Eco-Home)<br>
+[OSE Wiki: Seed Eco-Home](https://wiki.opensourceecology.org/wiki/Seed_Eco-Home)
 [OSE Wiki: Seed Eco-Home v2](https://wiki.opensourceecology.org/wiki/Seed_Home_v2)
 
-![Pouring the Seed Eco-Home foundation](2021-09-ose-seed-home-foundation.jpg "Seed Eco-Home foundation")<br>
-![Assembling Seed Eco-Home wall modules](2021-09-ose-seed-home-lifetrac.jpg "Assembling the wall modules")<br>
-![Second floor of the Seed Eco-Home](2021-09-ose-seed-home-lifetrac-sunset.jpg "Construction of the second floor")<br>
+![Pouring the Seed Eco-Home foundation](2021-09-ose-seed-home-foundation.jpg "Seed Eco-Home foundation")
+![Assembling Seed Eco-Home wall modules](2021-09-ose-seed-home-lifetrac.jpg "Assembling the wall modules")
+![Second floor of the Seed Eco-Home](2021-09-ose-seed-home-lifetrac-sunset.jpg "Construction of the second floor")
 ![Second floor with windows](2021-09-ose-seed-home-windows.jpg "Seed Eco-Home windows")
 
 ### Aquaponic Greenhouse
 The aquaponic greenhouse attaches to the Seed Eco-Home.
 The primary design element is a series of vertical pipes that maximize growing space.
 Prior builds used a system of trenches to hold water. Our build used an above-ground reservoir to reduce construction time.
-<br><br>
-[OSE Wiki: Greenhouse](https://wiki.opensourceecology.org/wiki/Greenhouses)<br>
+[OSE Wiki: Greenhouse](https://wiki.opensourceecology.org/wiki/Greenhouses)
 [OSE Wiki: Aquaponics](https://wiki.opensourceecology.org/wiki/Aquaponics)
 
-![Greenhouse framing](2021-09-ose-aquaponics-frame.jpg "Framing the greenhouse")<br>
-![Greenhouse with reservoir](2021-09-ose-aquaponics-roof.jpg "Looking into the greenhouse and above-ground reservoir")<br>
+![Greenhouse framing](2021-09-ose-aquaponics-frame.jpg "Framing the greenhouse")
+![Greenhouse with reservoir](2021-09-ose-aquaponics-roof.jpg "Looking into the greenhouse and above-ground reservoir")
 ![Vertical growing system](2021-09-ose-aquaponics-prototype.jpg "Vertical growing system in an older greenhouse on Factor e Farm")
 
 ### 3D Printers
 
 The 3D printers were constructed from parts printed by other 3D printers. The goal is self-replication.
-Given a working 3D printer, you should be able to use it to build new ones.<br><br>
+Given a working 3D printer, you should be able to use it to build new ones.
 Open source 3D printer design and construction have been long-term projects within Open Source Ecology.
 They can be found scattered throughout Factor e Farm, from the HabLab to the spare rooms of one of the older workshop buildings.
 In October, work began on an industrial-scale 3D printer with the long-term goal of printing
 modular housing materials from waste plastic.
-<br><br>
-[OSE Wiki: 3D Printer](https://wiki.opensourceecology.org/wiki/3D_Printer)<br>
+[OSE Wiki: 3D Printer](https://wiki.opensourceecology.org/wiki/3D_Printer)
 [OSE Wiki: D3D](https://wiki.opensourceecology.org/wiki/D3D)
 
-![D3D 3D printer](2021-09-ose-hablab-d3d.jpg "D3D 3D printer in the HabLab")<br>
-![3D printer extruder](2021-09-ose-d3d-extruder.jpg "3D printer extruder assembled from 3D printed parts")<br>
+![D3D 3D printer](2021-09-ose-hablab-d3d.jpg "D3D 3D printer in the HabLab")
+![3D printer extruder](2021-09-ose-d3d-extruder.jpg "3D printer extruder assembled from 3D printed parts")
 ![D3D prototype](2021-09-ose-d3d-prototype.jpg "D3D 3D printer in a graveyard of prototypes, found in a disused workshop building on site")
 
 ### LifeTrac Tractor
@@ -80,20 +77,19 @@ modular housing materials from waste plastic.
 The last week was spent building LifeTrac, an open source, hydraulic tractor.
 Welded out of 4x4 square tubing with bearings and a massive central axle,
 it was assembled completely on-site at the FeF workshop.
-<br><br>
 [OSE Wiki: LifeTrac](https://wiki.opensourceecology.org/wiki/Lifetrac)
 
 #### LifeTrac Frame
 
-![Tractor bearings and axles](2021-09-ose-lifetrac-axle.jpg "LifeTrac tractor frame with bearings and axles")<br>
-![Tractor wheel axel](2021-09-ose-lifetrac-bearings.jpg "Close-up of a wheel axle and its supporting bearings")<br>
+![Tractor bearings and axles](2021-09-ose-lifetrac-axle.jpg "LifeTrac tractor frame with bearings and axles")
+![Tractor wheel axel](2021-09-ose-lifetrac-bearings.jpg "Close-up of a wheel axle and its supporting bearings")
 ![Tractor frame and winch](2021-09-ose-lifetrac-frame-and-winch.jpg "Aligning the central axle with the bearings required plenty of brute-force strength, using a winch to hold the weight")
 
 #### LifeTrac Wheels
 One of the tenets of Open Source Ecology is lifetime design. Metal wheels prevent the need for tire changes (albeit in exchange for a rougher ride). Marcin has a particular affinity for rebar. Rebar found its way into everything - tractor wheel spokes, the PowerCube frame, and even the FeF mailbox post.
 
-![Tractor wheels with rebar spokes](2021-09-ose-lifetrac-with-wheels.jpg "LifeTrac tractor with welded steel wheels, rebar spokes, and a hydraulic drivetrain input")<br>
-![Tractor drivetrain](2021-09-ose-lifetrac-hydraulic-interface.jpg "Profile of the LifeTrac wheel drivetrain and hydraulic motor")<br>
+![Tractor wheels with rebar spokes](2021-09-ose-lifetrac-with-wheels.jpg "LifeTrac tractor with welded steel wheels, rebar spokes, and a hydraulic drivetrain input")
+![Tractor drivetrain](2021-09-ose-lifetrac-hydraulic-interface.jpg "Profile of the LifeTrac wheel drivetrain and hydraulic motor")
 ![Previous tractor design](2021-09-ose-lifetrac-prototype.jpg "Previous LifeTrac hydraulic tractor build, used in construction of the Seed Eco-Home")
 
 #### LifeTrac PowerCube
@@ -115,7 +111,7 @@ Modularity also allows for horizontal scaling. To add more power you only have t
 
 Mornings started anywhere from 7:00 a.m. to 8:00 a.m., with daily morning meetings at 9:00 a.m. If he wasn't already at the workshop, Marcin would drive from his house on the back of the property to HabLab where we were staying. Meetings were livestreamed and recorded. For the most part, meetings discussed the plan of attack of that day, what needed to be done, and who was available to do it. After the meetings, we'd head down to the workshop.
 
-![Meeting at the HabLab](2021-09-ose-hablab-collaboration.jpg "Morning meeting with Marcin and friends at the HabLab")<br>
+![Meeting at the HabLab](2021-09-ose-hablab-collaboration.jpg "Morning meeting with Marcin and friends at the HabLab")
 ![FeF Workshop](2021-09-ose-workshop.jpg "Busy at work in the Factor e Farm workshop. In this case, building modules for the walls of the Seed Eco-Home")
 
 Around noon or 1:00 p.m. we'd stop for lunch. The work schedule was flexible given that we were all volunteers. People often ventured out for food. My favorite lunch spot was a Mennonite store on the other side of town.
