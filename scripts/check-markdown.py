@@ -49,19 +49,19 @@ def first_line(token):
     return token.map[0] + 1
 
 
-def blocks_directly_after_headings(tokens):
+def block_indexes_directly_after_headings(tokens):
     for index, token in enumerate(tokens[:-3]):
         block = tokens[index + 3]
         if token.type == "heading_open" and block.map and block.map[0] == token.map[1]:
-            yield block, first_line(token)
+            yield index + 3, first_line(token)
 
 
 @rule
 def require_blank_line_between_heading_and_paragraph(tokens):
     return [
         line
-        for block, line in blocks_directly_after_headings(tokens)
-        if block.type == "paragraph_open"
+        for index, line in block_indexes_directly_after_headings(tokens)
+        if tokens[index].type == "paragraph_open"
     ]
 
 
@@ -69,8 +69,8 @@ def require_blank_line_between_heading_and_paragraph(tokens):
 def require_blank_line_between_heading_and_list(tokens):
     return [
         line
-        for block, line in blocks_directly_after_headings(tokens)
-        if block.type in ("bullet_list_open", "ordered_list_open")
+        for index, line in block_indexes_directly_after_headings(tokens)
+        if tokens[index].type in ("bullet_list_open", "ordered_list_open")
     ]
 
 
@@ -78,8 +78,8 @@ def require_blank_line_between_heading_and_list(tokens):
 def require_blank_line_between_heading_and_heading(tokens):
     return [
         line
-        for block, line in blocks_directly_after_headings(tokens)
-        if block.type == "heading_open"
+        for index, line in block_indexes_directly_after_headings(tokens)
+        if tokens[index].type == "heading_open"
     ]
 
 
@@ -87,8 +87,8 @@ def require_blank_line_between_heading_and_heading(tokens):
 def require_blank_line_between_heading_and_table(tokens):
     return [
         line
-        for block, line in blocks_directly_after_headings(tokens)
-        if block.type == "table_open"
+        for index, line in block_indexes_directly_after_headings(tokens)
+        if tokens[index].type == "table_open"
     ]
 
 
@@ -96,8 +96,8 @@ def require_blank_line_between_heading_and_table(tokens):
 def require_blank_line_between_heading_and_code_block(tokens):
     return [
         line
-        for block, line in blocks_directly_after_headings(tokens)
-        if block.type in ("fence", "code_block")
+        for index, line in block_indexes_directly_after_headings(tokens)
+        if tokens[index].type in ("fence", "code_block")
     ]
 
 
@@ -105,8 +105,8 @@ def require_blank_line_between_heading_and_code_block(tokens):
 def require_blank_line_between_heading_and_blockquote(tokens):
     return [
         line
-        for block, line in blocks_directly_after_headings(tokens)
-        if block.type == "blockquote_open"
+        for index, line in block_indexes_directly_after_headings(tokens)
+        if tokens[index].type == "blockquote_open"
     ]
 
 
