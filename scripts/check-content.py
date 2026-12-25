@@ -14,6 +14,7 @@ VENDORED_WHEEL_PATHS = [
     for wheel in (
         "markdown_it_py-4.2.0-py3-none-any.whl",
         "mdurl-0.1.2-py3-none-any.whl",
+        "spylls-0.1.7-py2.py3-none-any.whl",
     )
 ]
 for wheel_path in VENDORED_WHEEL_PATHS:
