@@ -11,6 +11,7 @@ pre-commit run --all-files
 ```
 
 Build:
+
 ```bash
 ./scripts/build
 ```

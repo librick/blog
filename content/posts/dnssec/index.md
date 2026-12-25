@@ -10,6 +10,7 @@ I wanted to explore the DNS records of juniperspring.xyz related to DNSSEC.
 An introductory understanding of DNSSEC, elliptic curve cryptography, and ECDSA is recommended for this post; recommended reading is provided as references[^1][^2].
 
 Running `dig juniperspring.xyz dnskey` returns two records:
+
 ```plaintext
 ;; ANSWER SECTION:
 juniperspring.xyz.  3316    IN  DNSKEY  256 3 13 SGjhjkfPUdkl+lMIVSh0m/VBULv8dzacEjLi8F9ykoCTDxFYPMQQpYv+ mOPkEMdbFuoS11uZn7gijI4d/BMMjw==
@@ -45,11 +46,13 @@ uncompressed form of a curve point, "x | y".
 For P-256, each integer MUST be encoded as 32 octets
 
 Looking at the base64 strings from the two DNSKEY records, we have:
+
 ```plaintext
 SGjhjkfPUdkl+lMIVSh0m/VBULv8dzacEjLi8F9ykoCTDxFYPMQQpYv+ mOPkEMdbFuoS11uZn7gijI4d/BMMjw==
 T428PVvB2uqJg1NaUXEoh+9lt1jbwx1Dqqu1had5cp7R48NEiGcTZlg8 +wdzDtnQrJosM+2G8fCrxnKJxYNJoQ==
 ```
 I convert these strings to hex with JavaScript:
+
 ```js
 let zsk = 'SGjhjkfPUdkl+lMIVSh0m/VBULv8dzacEjLi8F9ykoCTDxFYPMQQpYv+ mOPkEMdbFuoS11uZn7gijI4d/BMMjw=='
 let ksk = 'T428PVvB2uqJg1NaUXEoh+9lt1jbwx1Dqqu1had5cp7R48NEiGcTZlg8 +wdzDtnQrJosM+2G8fCrxnKJxYNJoQ=='

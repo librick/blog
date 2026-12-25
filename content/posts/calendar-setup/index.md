@@ -57,6 +57,7 @@ I've found that the Google Calendar integration writes Google OAuth 2.0 creds to
 `/config/.storage/application_credentials`.
 
 After setting up the Google Calendar integration for the first time, this file might look like:
+
 ```json
 {
   "version": 1,
@@ -138,6 +139,7 @@ To read more about calendar entities, see the [Calendar Entity docs](https://dev
 It's important to understand that Atomic Calendar Revive just provides a UI. It displays events from calendar entities as the entities exist in Home Assistant.
 
 It works well enough. Here's an example config to get you started:
+
 ```yaml
 type: custom:atomic-calendar-revive
 name: Calendar
