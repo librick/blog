@@ -318,7 +318,7 @@ provide to Formik, but in a custom component, you just need to invoke `onChange`
 ```
 
 ### Formik Internals, executeBlur
-Here's the implemetation of `executeBlur`:
+Here's the implementation of `executeBlur`:
 
 ```ts
 const executeBlur = React.useCallback(
