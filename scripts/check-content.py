@@ -17,9 +17,10 @@ PERMITTED_HTML_TAGS = ("br",)
 PLAIN_TEXT_URL_PATTERN = re.compile(r"(?:https?://|ftp://|\bwww\.)\S", re.IGNORECASE)
 CURLY_SINGLE_QUOTE_PATTERN = re.compile("[\u2018\u2019]")
 CURLY_DOUBLE_QUOTE_PATTERN = re.compile("[\u201c\u201d]")
-INTERNAL_URL_PATTERN = re.compile(
-    r"(?:https?://(?:www\.)?juniperspring\.org(?:[/?#]|$)|/(?!/))", re.IGNORECASE
+ABSOLUTE_INTERNAL_URL_PATTERN = re.compile(
+    r"https?://(?:www\.)?juniperspring\.org(?:[/?#]|$)", re.IGNORECASE
 )
+ROOT_RELATIVE_URL_PATTERN = re.compile(r"/(?!/)")
 SPACED_HYPHEN_PATTERN = re.compile(r"\s-+\s")
 SPACED_EN_DASH_PATTERN = re.compile("\\s\u2013+\\s")
 EM_DASH = "\u2014"
@@ -244,12 +245,22 @@ def forbid_underscore_emphasis(tokens):
 
 
 @rule
-def forbid_hardcoded_internal_links(tokens):
+def forbid_absolute_internal_links(tokens):
     return [
         line
         for child, line in inline_children(tokens)
         if child.type == "link_open"
-        and INTERNAL_URL_PATTERN.match(child.attrs.get("href", ""))
+        and ABSOLUTE_INTERNAL_URL_PATTERN.match(child.attrs.get("href", ""))
+    ]
+
+
+@rule
+def forbid_root_relative_internal_links(tokens):
+    return [
+        line
+        for child, line in inline_children(tokens)
+        if child.type == "link_open"
+        and ROOT_RELATIVE_URL_PATTERN.match(child.attrs.get("href", ""))
     ]
 
 
