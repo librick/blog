@@ -15,7 +15,8 @@ DELIMITER = "---"
 HTML_TAG_PATTERN = re.compile(r"<\s*/?\s*([a-zA-Z][a-zA-Z0-9-]*)")
 PERMITTED_HTML_TAGS = ("br",)
 PLAIN_TEXT_URL_PATTERN = re.compile(r"(?:https?://|ftp://|\bwww\.)\S", re.IGNORECASE)
-CURLY_QUOTE_PATTERN = re.compile("[\u2018\u2019\u201c\u201d]")
+CURLY_SINGLE_QUOTE_PATTERN = re.compile("[\u2018\u2019]")
+CURLY_DOUBLE_QUOTE_PATTERN = re.compile("[\u201c\u201d]")
 INTERNAL_URL_PATTERN = re.compile(
     r"(?:https?://(?:www\.)?juniperspring\.org(?:[/?#]|$)|/(?!/))", re.IGNORECASE
 )
@@ -206,12 +207,23 @@ def forbid_plain_text_urls(tokens):
 
 
 @rule
-def forbid_curly_quotes(tokens):
+def forbid_curly_single_quotes(tokens):
     return sorted(
         {
             line
             for child, line in inline_children(tokens)
-            if child.type == "text" and CURLY_QUOTE_PATTERN.search(child.content)
+            if child.type == "text" and CURLY_SINGLE_QUOTE_PATTERN.search(child.content)
+        }
+    )
+
+
+@rule
+def forbid_curly_double_quotes(tokens):
+    return sorted(
+        {
+            line
+            for child, line in inline_children(tokens)
+            if child.type == "text" and CURLY_DOUBLE_QUOTE_PATTERN.search(child.content)
         }
     )
 
