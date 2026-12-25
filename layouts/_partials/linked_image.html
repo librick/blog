@@ -3,9 +3,6 @@
 {{- $original := . }}
 {{- $display := $original }}
 {{- $srcset := slice }}
-{{- if $params.process }}
-{{- $display = $original.Process $params.process }}
-{{- else }}
 {{- $widths := sort ($params.widths | default site.Params.responsiveImages.widths) }}
 {{- $candidates := slice }}
 {{- range $widths }}
@@ -19,11 +16,9 @@
 {{- range $candidates }}
 {{- $display = $original.Process (printf "resize %dx webp" .) }}
 {{- $srcset = $srcset | append (printf "%s %dw" $display.RelPermalink $display.Width) }}
-{{- end }}
 {{- end -}}
 <a href="{{ .RelPermalink }}"><img
-  {{- with $params.id }} id="{{ . }}"{{ end }}
-  {{- with $srcset }} srcset="{{ delimit . ", " }}" sizes="{{ $params.sizes | default site.Params.responsiveImages.sizes }}"{{ end }} src="{{ $display.RelPermalink }}" width="{{ $display.Width }}" height="{{ $display.Height }}" alt="{{ $params.alt }}"
+  {{- with $params.id }} id="{{ . }}"{{ end }} srcset="{{ delimit $srcset ", " }}" sizes="{{ $params.sizes | default site.Params.responsiveImages.sizes }}" src="{{ $display.RelPermalink }}" width="{{ $display.Width }}" height="{{ $display.Height }}" alt="{{ $params.alt }}"
   {{- with $params.style }} style="{{ . | safeCSS }}"{{ end }}></a>
 {{- else }}
 {{- errorf "missing image: assets/%s" $params.path }}

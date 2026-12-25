@@ -1,7 +1,7 @@
 {{- with site.Params.homeInfoParams }}
 <article class="first-entry home-info">
   <div class="bio-cols">
-    {{ partial "linked_image.html" (dict "path" "images/profile.png" "process" "fill 240x240 webp" "alt" "Profile picture" "id" "profile") }}
+    {{ partial "linked_image.html" (dict "path" "images/profile.png" "widths" (slice 80 160 240) "sizes" "(max-width: 768px) 3rem, 5rem" "alt" "Profile picture" "id" "profile") }}
     <div class="home-name">{{ .Title }}</div>
     {{- with .Roles }}
     <ul class="home-roles" role="list">
