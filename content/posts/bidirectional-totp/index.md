@@ -66,7 +66,7 @@ In other words, the writers of the HOTP RFC considered this as a possibility but
 ## Implementation Ideas
 I've come up with two back-of-the-envelope implementation ideas that seem like they'd work given minimal extension of the existing RFCs.
 
-### The Straightforward Way - Generate Two Keys
+### The Straightforward Way: Generate Two Keys
 The most straightforward way (in my opinion) to implement bi&#8209;directional TOTP would be to generate two shared keys on a website for each new 2FA enrollment.
 Call these keys $$k, k'$$
 - `k` would be used for (the usual) user&#8209;to&#8209;website authentication
@@ -75,7 +75,7 @@ Call these keys $$k, k'$$
 One drawback to this approach is that it includes the network transmission of `k'` during enrollment.
 Further, this requires storing `k'` for every 2FA enrollment, increasing storage costs.
 
-### The Simple(?) Way - Key Derivation
+### The Simple(?) Way: Key Derivation
 Rather than generate a new key `k'` just for website-to-client authentication, it could be derived from `K`.
 For example, implementations could use a [key derivation function](https://en.wikipedia.org/wiki/Key_derivation_function)
 such as Argon2 or PBKDF2, taking as inputs `K` and some salt which is fixed for the protocol.
