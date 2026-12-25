@@ -48,8 +48,27 @@ def without_frontmatter(text):
     return "\n".join([""] * (closing_index + 1) + lines[closing_index + 1 :])
 
 
+def record_inline_positions(state):
+    for token in reversed(state.tokens):
+        if "position" in token.meta:
+            break
+        token.meta["position"] = getattr(state, "last_position", 0)
+
+
+def record_inline_position(state, silent):
+    if not silent:
+        record_inline_positions(state)
+        state.last_position = state.pos
+    return False
+
+
 def parse(text):
-    return MarkdownIt("commonmark").parse(without_frontmatter(text))
+    parser = MarkdownIt("commonmark")
+    parser.inline.ruler.before("text", "record_position", record_inline_position)
+    parser.inline.ruler2.before(
+        "balance_pairs", "record_positions", record_inline_positions
+    )
+    return parser.parse(without_frontmatter(text))
 
 
 def first_line(token):
@@ -58,11 +77,9 @@ def first_line(token):
 
 def inline_children(tokens):
     for token in tokens:
-        line = first_line(token) if token.map else None
         for child in token.children or []:
-            yield child, line
-            if child.type in ("softbreak", "hardbreak"):
-                line += 1
+            offset = token.content[: child.meta["position"]].count("\n")
+            yield child, first_line(token) + offset
 
 
 def html_tokens(tokens):
