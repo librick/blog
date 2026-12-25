@@ -258,6 +258,17 @@ def require_blank_line_between_list_and_code_block(tokens):
     ]
 
 
+@rule
+def require_blank_line_between_code_block_and_list(tokens):
+    return [
+        line
+        for index, line in block_indexes_directly_before(
+            tokens, ("bullet_list_open", "ordered_list_open")
+        )
+        if tokens[index].type in ("fence", "code_block")
+    ]
+
+
 def parse_arguments(arguments):
     parser = argparse.ArgumentParser(prog="check-markdown.py", allow_abbrev=False)
     parser.add_argument("--file-paths", nargs="+", required=True)
