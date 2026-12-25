@@ -5,11 +5,24 @@ import os
 import re
 import sys
 
-try:
-    from markdown_it import MarkdownIt
-except ImportError:
-    sys.stderr.write("missing python module: markdown-it-py\n")
-    sys.exit(2)
+VENDORED_WHEEL_PATHS = [
+    os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "third_party",
+        wheel,
+    )
+    for wheel in (
+        "markdown_it_py-4.2.0-py3-none-any.whl",
+        "mdurl-0.1.2-py3-none-any.whl",
+    )
+]
+for wheel_path in VENDORED_WHEEL_PATHS:
+    if not os.path.isfile(wheel_path):
+        sys.stderr.write(f"missing vendored wheel: {wheel_path}\n")
+        sys.exit(2)
+sys.path[:0] = VENDORED_WHEEL_PATHS
+
+from markdown_it import MarkdownIt  # noqa: E402
 
 DELIMITER = "---"
 HTML_TAG_PATTERN = re.compile(r"<\s*/?\s*[a-zA-Z]")
