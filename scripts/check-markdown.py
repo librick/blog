@@ -56,18 +56,25 @@ def block_indexes_directly_after_headings(tokens):
             yield index + 3, first_line(token)
 
 
+def previous_sibling_index(tokens, index):
+    level = tokens[index].level
+    for previous_index in range(index - 1, -1, -1):
+        previous = tokens[previous_index]
+        if previous.level < level:
+            return None
+        if previous.level == level and previous.nesting >= 0:
+            return previous_index
+    return None
+
+
 def block_indexes_directly_before_headings(tokens):
     for index, token in enumerate(tokens):
         if token.type != "heading_open":
             continue
-        for previous_index in range(index - 1, -1, -1):
-            previous = tokens[previous_index]
-            if previous.level == token.level and previous.nesting >= 0:
-                if previous.map and previous.map[1] == token.map[0]:
-                    yield previous_index, first_line(token)
-                break
-            if previous.level < token.level:
-                break
+        previous_index = previous_sibling_index(tokens, index)
+        last_line = next((t.map[1] for t in reversed(tokens[:index]) if t.map), None)
+        if previous_index is not None and last_line == token.map[0]:
+            yield previous_index, first_line(token)
 
 
 def is_image_paragraph(tokens, index):
