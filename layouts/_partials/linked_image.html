@@ -1,5 +1,9 @@
 {{- $params := . }}
-{{- with resources.Get $params.path }}
+{{- $image := resources.Get $params.path }}
+{{- with $params.page }}
+{{- $image = or (.Resources.Get $params.path) $image }}
+{{- end }}
+{{- with $image }}
 {{- $original := . }}
 {{- $display := $original }}
 {{- $srcset := slice }}
@@ -19,7 +23,9 @@
 {{- end -}}
 <a href="{{ .RelPermalink }}"><img
   {{- with $params.id }} id="{{ . }}"{{ end }} srcset="{{ delimit $srcset ", " }}" sizes="{{ $params.sizes | default site.Params.responsiveImages.sizes }}" src="{{ $display.RelPermalink }}" width="{{ $display.Width }}" height="{{ $display.Height }}" alt="{{ $params.alt }}"
+  {{- with $params.title }} title="{{ . }}"{{ end }}
+  {{- with $params.loading }} loading="{{ . }}"{{ end }}
   {{- with $params.style }} style="{{ . | safeCSS }}"{{ end }}></a>
 {{- else }}
-{{- errorf "missing image: assets/%s" $params.path }}
+{{- errorf "missing image: %s" $params.path }}
 {{- end -}}
