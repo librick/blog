@@ -141,8 +141,16 @@ def forbid_empty_link_targets(tokens):
     return [
         line
         for child, line in inline_children(tokens)
-        if child.type == "link_open"
-        and child.attrs.get("href", "").strip() in ("", "#")
+        if child.type == "link_open" and child.attrs.get("href", "").strip() == ""
+    ]
+
+
+@rule
+def forbid_bare_fragment_link_targets(tokens):
+    return [
+        line
+        for child, line in inline_children(tokens)
+        if child.type == "link_open" and child.attrs.get("href", "").strip() == "#"
     ]
 
 
