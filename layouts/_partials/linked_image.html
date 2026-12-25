@@ -20,12 +20,20 @@
 {{- range $candidates }}
 {{- $display = $original.Process (printf "resize %dx webp" .) }}
 {{- $srcset = $srcset | append (printf "%s %dw" $display.RelPermalink $display.Width) }}
+{{- end }}
+{{- $preview := $original.Process "resize 20x webp q50" }}
+{{- $previewSVG := printf `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 %d %d'><filter id='b' color-interpolation-filters='sRGB'><feGaussianBlur stdDeviation='1'/><feComponentTransfer><feFuncA type='discrete' tableValues='1 1'/></feComponentTransfer></filter><image width='100%%' height='100%%' preserveAspectRatio='none' filter='url(#b)' href='data:image/webp;base64,%s'/></svg>` $preview.Width $preview.Height ($preview.Content | base64Encode) }}
+{{- range slice (slice "%" "%25") (slice "#" "%23") (slice "<" "%3C") (slice ">" "%3E") }}
+{{- $previewSVG = replace $previewSVG (index . 0) (index . 1) }}
+{{- end }}
+{{- $style := printf `background: url("data:image/svg+xml,%s") center / cover no-repeat; color: transparent` $previewSVG }}
+{{- with $params.style }}
+{{- $style = printf "%s; %s" $style . }}
 {{- end -}}
 <a href="{{ .RelPermalink }}"><img
   {{- with $params.id }} id="{{ . }}"{{ end }} srcset="{{ delimit $srcset ", " }}" sizes="{{ $params.sizes | default site.Params.responsiveImages.sizes }}" src="{{ $display.RelPermalink }}" width="{{ $display.Width }}" height="{{ $display.Height }}" alt="{{ $params.alt }}"
   {{- with $params.title }} title="{{ . }}"{{ end }}
-  {{- with $params.loading }} loading="{{ . }}"{{ end }}
-  {{- with $params.style }} style="{{ . | safeCSS }}"{{ end }}></a>
+  {{- with $params.loading }} loading="{{ . }}"{{ end }} style="{{ $style | safeCSS }}"></a>
 {{- else }}
 {{- errorf "missing image: %s" $params.path }}
 {{- end -}}
