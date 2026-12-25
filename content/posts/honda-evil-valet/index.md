@@ -30,6 +30,7 @@ I've also published a new tool, ota-builder[^3], that allows people to easily pr
 ## Building Tools
 
 Beyond the update process, the most useful work has been on apk-rebuilder[^5]. It has one very important job: take in a Honda Civic update file from the Internet, and produce a clean tree of output files that automates everything a reverse engineer would otherwise have to do manually, including:
+
 - Resolving resources
 - Reconstructing .smali code
 - Repacking APK files

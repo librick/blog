@@ -75,6 +75,7 @@ I've come up with two back-of-the-envelope implementation ideas that seem like t
 
 The most straightforward way (in my opinion) to implement bi&#8209;directional TOTP would be to generate two shared keys on a website for each new 2FA enrollment.
 Call these keys $$k, k'$$
+
 - `k` would be used for (the usual) user&#8209;to&#8209;website authentication
 - `k'` would be used for (the new) website&#8209;to&#8209;user authentication
 

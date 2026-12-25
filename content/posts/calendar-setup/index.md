@@ -18,6 +18,7 @@ I use [Home Assistant](https://www.home-assistant.io/), the [Home Assistant Comp
 So as long as I can access my Home Assistant dashboard, I can access all of my calendars.
 
 I connect to every calendar with Home Assistant's native integrations:
+
 - I connect Home Assistant to Google calendars via the [Google Calendar integration](https://www.home-assistant.io/integrations/google/)
 - I connect Home Assistant to CalDAV calendars via the [CalDAV integration](https://www.home-assistant.io/integrations/caldav/)
 
@@ -38,11 +39,13 @@ The Google Calendar integration connects to one or more Google organizations/acc
 *This part reads more like a tutorial; you don't need to know this to understand my setup.*
 
 Setting up the integration for the first time for a single organization/account is [well-documented by Home Assistant](https://www.home-assistant.io/integrations/google/), so I won't cover it here. There are three important things to know:
+
 - Home Assistant uses OAuth 2.0 to connect to the Google Calendar API
 - Google Cloud has to be configured to enable OAuth 2.0
 - Once you set up OAuth 2.0 for a given Google account, you have a client ID and client secret
 
 My use case is a bit unique because I want to connect Home Assistant (HA) to (at least) *two* organizations' Google accounts:
+
 - I want HA to connect to my company's calendars (Google Workspace)
 - I want HA to connect to my personal calendar (personal Gmail)
 
@@ -78,6 +81,7 @@ After setting up the Google Calendar integration for the first time, this file m
 ```
 
 Observe the following:
+
 - `items` is an array; i.e, this format supports multiple *different* OAuth 2.0 clients, i.e., multiple *different* Google organizations.
 - `id` is the `client_id` except with underscores (`_`) instead of dashes (`-`) and periods (`.`)
 - `name` is an arbitrary string, it doesn't have to match anything in Google Cloud

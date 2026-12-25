@@ -70,6 +70,7 @@ This is a simple form with a single text input. A user can enter the title of a 
 The input has a default value of "Raiders of the Lost Ark"
 
 Some quick notes about Formik's API:
+
 - Form values are stored in an object under `formik.values`
 - Form errors are stored in an object under `formik.errors`
 - Form values are indexed by the input's `name` property (e.g., "title")
@@ -87,6 +88,7 @@ Something that makes Formik easy to use is the way it consumes
 `onChange` and `onBlur` callback functions provided by native HTML input elements.
 These callbacks are called with HTML element `change` and `blur` events respectively.
 The flow looks something like this:
+
 - An input's `onChange` prop is wired up using `formik.handleChange`
 - An input's `onBlur` prop is wired up using `formik.handleBlur`
 - An input invokes its `onChange` callback with a `change` event
@@ -115,6 +117,7 @@ the input's `change` event with the values in Formik's state.
 
 If you want to create a custom input component (one that doesn't use an HTML input/textarea/etc. under the hood),
 Formik recommends you wire it up using `setFieldValue` and `setFieldTouched`. The docs say:
+
 - `setFieldValue` is "useful for creating custom input change handlers" and
 - `setFieldTouched` is "useful for creating custom input blur handlers"
 
@@ -166,6 +169,7 @@ from custom input components, the distinction *should* only matter to Formik.
 Worse, if you consider these two things to be equivalent,
 **Formik effectively gives you two
 different ways to do the same thing.**
+
 - If I'm using native inputs, I use `handleChange` and `handleBlur`.
 - If I'm using custom inputs, I use `setFieldValue` and `setFieldTouched`.
 
@@ -191,6 +195,7 @@ What I really want is a common event interface *for all* inputs, not just native
 ## Formik Internals 
 
 Formik defines event handlers for `handleBlur` and `handleChange`, among others.
+
 - `handleBlur` expects to receive a `React.FocusEvent<any>`
 - `handleChange` expects to receive a `React.ChangeEvent<any>`
 - The implementation of `handleBlur` calls into `executeChange`
@@ -249,6 +254,7 @@ const handleChange = useEventCallback<FormikHandlers['handleChange']>(
 ```
 
 Both of these implementations are just thin wrappers around other functions:
+
 - `handleChange` wraps `executeChange`
 - `handleBlur` wraps `executeBlur`
 
@@ -322,6 +328,7 @@ const executeChange = React.useCallback(
 ```
 
 Some things to note:
+
 - Given an object, Formik will parse `event.target` and `event.currentTarget` 
 - While there are various cases for parsing the event value based on its `type`,
 the default is simply to return value (i.e., from `event.target.value`)
@@ -471,6 +478,7 @@ an implementation detail of Formik's.
 ## Closing Thoughts
 
 It seems like I have three options when using Formik:
+
 1. Use a mix of `handleChange`/`handleBlur` and `setFieldValue`/`setFieldTouched` and have to concern
 myself with whether a component uses native events. I don't like this out of principle because I shouldn't have to
 design my input component's APIs differently from one another based on implementation details imposed by Formik.

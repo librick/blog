@@ -68,6 +68,7 @@ I can't just buy a more privacy-respecting car or a car with better software. Ca
 ## Project Goals and Thoughts for the Future
 
 To that end, there are few areas where I want to see public collaboration, contributions, and pull requests. Feel free to start a fork:
+
 - **Boot and recovery images from different Honda Civic models and trims**
     - Having access to these would make it easier to develop public-interest exploits, upgrade Android, and boot different Android ROMs or operating systems
 - **Open source versions of native/compiled binaries and libraries**
