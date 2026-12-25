@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 
 import argparse
+import functools
 import os
 import re
 import sys
+import zipfile
 
 VENDORED_WHEEL_PATHS = [
     os.path.join(
@@ -24,6 +26,14 @@ for wheel_path in VENDORED_WHEEL_PATHS:
 sys.path[:0] = VENDORED_WHEEL_PATHS
 
 from markdown_it import MarkdownIt  # noqa: E402
+from spylls.hunspell import Dictionary, readers  # noqa: E402
+from spylls.hunspell.readers.file_reader import ZipReader  # noqa: E402
+
+SPYLLS_WHEEL_PATH = VENDORED_WHEEL_PATHS[-1]
+DICTIONARY_PATH = "spylls/hunspell/data/en/en_US"
+ACCEPTED_WORDS_PATH = os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "words.txt"
+)
 
 DELIMITER = "---"
 HTML_TAG_PATTERN = re.compile(r"<\s*/?\s*[a-zA-Z]")
@@ -45,6 +55,13 @@ ROOT_RELATIVE_URL_PATTERN = re.compile(r"/(?!/)")
 SPACED_HYPHEN_PATTERN = re.compile(r"\s-+\s")
 SPACED_EN_DASH_PATTERN = re.compile("\\s\u2013+\\s")
 EM_DASH = "\u2014"
+MATH_PATTERN = re.compile(r"\$\$.+?\$\$|\$(?=\S)[^$\n]*?(?<=\S)\$(?!\d)")
+URL_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://\S*")
+SHORTCODE_PATTERN = re.compile(r"\{\{[<%].*?[>%]\}\}")
+CANDIDATE_WORD_PATTERN = re.compile(r"[\w'.-]+")
+CODE_LIKE_PATTERN = re.compile(r"[\d_.]")
+ACRONYM_PATTERN = re.compile(r"[A-Z]{2,}s?")
+POSSESSIVE_PATTERN = re.compile(r"'s$")
 
 RULES = []
 
@@ -141,6 +158,65 @@ def heading_texts(tokens):
                 if child.type == "text"
             )
             yield text, first_line(token)
+
+
+@functools.cache
+def english_dictionary():
+    with zipfile.ZipFile(SPYLLS_WHEEL_PATH) as wheel:
+        aff, context = readers.read_aff(ZipReader(wheel.open(DICTIONARY_PATH + ".aff")))
+        dic = readers.read_dic(
+            ZipReader(wheel.open(DICTIONARY_PATH + ".dic"), encoding=context.encoding),
+            aff=aff,
+            context=context,
+        )
+    return Dictionary(aff, dic)
+
+
+@functools.cache
+def is_dictionary_word(word):
+    return english_dictionary().lookup(word)
+
+
+@functools.cache
+def accepted_words():
+    with open(ACCEPTED_WORDS_PATH, encoding="utf-8") as file:
+        return frozenset(line.strip() for line in file if line.strip())
+
+
+def prose_texts(tokens):
+    for child, line in inline_children(tokens):
+        if child.type == "text":
+            yield child.content, line
+        elif child.type == "image":
+            yield child.content, line
+            yield child.attrs.get("title", ""), line
+
+
+def without_non_prose(text):
+    for pattern in (MATH_PATTERN, URL_PATTERN, SHORTCODE_PATTERN):
+        text = pattern.sub(" ", text)
+    return text
+
+
+def words_in(text):
+    accepted = {word.lower() for word in accepted_words()}
+    for match in CANDIDATE_WORD_PATTERN.finditer(without_non_prose(text)):
+        candidate = match.group().strip("'.-")
+        if not candidate or CODE_LIKE_PATTERN.search(candidate):
+            continue
+        if candidate.lower() in accepted:
+            yield candidate
+            continue
+        for part in candidate.split("-"):
+            word = POSSESSIVE_PATTERN.sub("", part.strip("'"))
+            if word and not ACRONYM_PATTERN.fullmatch(word):
+                yield word
+
+
+def prose_words(tokens):
+    for text, line in prose_texts(tokens):
+        for word in words_in(text):
+            yield word, line
 
 
 @rule
@@ -363,6 +439,18 @@ def forbid_spaced_en_dashes_in_headings(tokens):
 @rule
 def forbid_em_dashes_in_headings(tokens):
     return [line for text, line in heading_texts(tokens) if EM_DASH in text]
+
+
+@rule
+def forbid_unknown_words(tokens):
+    accepted = {word.lower() for word in accepted_words()}
+    return sorted(
+        {
+            line
+            for word, line in prose_words(tokens)
+            if word.lower() not in accepted and not is_dictionary_word(word)
+        }
+    )
 
 
 def parse_arguments(arguments):
