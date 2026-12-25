@@ -2,6 +2,7 @@
     font-family: 'Averia Libre';
     font-style:  normal;
     font-weight: 400;
+    font-display: swap;
     src: url('/fonts/AveriaLibre-Regular.woff2') format('woff2'),
          url('/fonts/AveriaLibre-Regular.ttf') format('truetype');
 }
