@@ -1,7 +1,7 @@
 ---
 title: "Google Calendar, CalDAV, and Home Assistant"
 date: 2024-05-16
-description: "My calendar setup"
+description: "How to view calendars from multiple Google accounts and CalDAV servers in a single Home Assistant dashboard"
 tags: ["Google", "Calendars", "CalDAV", "CardDAV", "Home Assistant"]
 ---
 
