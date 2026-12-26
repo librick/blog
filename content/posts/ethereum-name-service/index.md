@@ -3,7 +3,7 @@ title: "Using the Ethereum Name Service"
 date: 2023-06-07
 description: "Support my work"
 tags: ["Security", "Cryptography", "ENS", "DNS", "Ethereum"]
-imageCredit: "Leaves photo by [Alex Grodkiewicz](https://unsplash.com/@agdaytonphotography) on [Unsplash](https://unsplash.com/photos/a-close-up-of-a-plant-with-green-leaves-VutQDtlyflw), modified and used under the [Unsplash License](https://unsplash.com/license). Ethereum logo sourced from [Ethereum](https://ethereum.org/)."
+imageCredit: "Photo by [Alex Grodkiewicz](https://unsplash.com/@agdaytonphotography) on [Unsplash](https://unsplash.com/photos/a-close-up-of-a-plant-with-green-leaves-VutQDtlyflw) · Logo from [Ethereum](https://ethereum.org/)"
 ---
 ![Ethereum logo over green leaves](ethereum-logo-with-leaves.png)
 
