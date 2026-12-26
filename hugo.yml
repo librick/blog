@@ -6,6 +6,9 @@ theme: 'github.com/adityatelange/hugo-PaperMod'
 pagination:
     pagerSize: 10000
 
+taxonomies:
+    tag: tags
+
 related:
     includeNewer: true
     indices:
