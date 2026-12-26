@@ -5,6 +5,8 @@ description: "My calendar setup"
 tags: ["Google", "Calendars", "CalDAV", "CardDAV", "Home Assistant"]
 ---
 
+![Google Calendar and Home Assistant logos with a heart between them](google-calendar-and-home-assistant.png)
+
 ## Introduction
 
 Calendars are annoying. I've found that my desire to have access to multiple disparate calendars in one spot, on all of my devices, without being constrained within a walled garden, and with voice-controlled scheduling, has been deceptively challenging to realize.
