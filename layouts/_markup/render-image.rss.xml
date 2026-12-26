@@ -1,3 +1,5 @@
+{{- $lead := "" -}}
+{{- if eq .Ordinal 0 }}{{ $lead = partial "lead_image.html" .Page }}{{ end -}}
 {{- $u := urls.Parse .Destination -}}
 {{- $path := strings.TrimPrefix "./" $u.Path -}}
 {{- $src := $u.String -}}
@@ -7,7 +9,7 @@
   {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
     {{- $image := . -}}
     {{- if and (in (slice "jpeg" "png") .MediaType.SubType) (not (or $u.RawQuery $u.Fragment)) -}}
-      {{- $image = partial "feed_image.html" . -}}
+      {{- $image = partial "feed_image.html" ($lead | default .) -}}
       {{- $width = $image.Width -}}
       {{- $height = $image.Height -}}
     {{- end -}}

@@ -1,3 +1,5 @@
+{{- $lead := "" -}}
+{{- if eq .Ordinal 0 }}{{ $lead = partial "lead_image.html" .Page }}{{ end -}}
 {{- $u := urls.Parse .Destination -}}
 {{- $path := strings.TrimPrefix "./" $u.Path -}}
 {{- $processable := false -}}
@@ -7,7 +9,7 @@
   {{- end -}}
 {{- end -}}
 {{- if $processable -}}
-{{- partial "linked_image.html" (dict "path" $path "page" .PageInner "alt" .Text "title" .Title "loading" "lazy") -}}
+{{- partial "linked_image.html" (dict "path" $path "source" $lead "page" .PageInner "alt" .Text "title" .Title "loading" "lazy") -}}
 {{- else -}}
 {{- $src := $u.String -}}
 {{- $width := "" -}}

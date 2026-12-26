@@ -6,6 +6,15 @@
     {{- with or ($.Resources.Get $path) (resources.Get $path) -}}
       {{- if in (slice "jpeg" "png") .MediaType.SubType -}}
         {{- $lead = . -}}
+        {{- $width := .Width -}}
+        {{- $height := div (mul .Width 9) 16 -}}
+        {{- if gt $height .Height -}}
+          {{- $width = div (mul .Height 16) 9 -}}
+          {{- $height = .Height -}}
+        {{- end -}}
+        {{- if or (ne $width .Width) (ne $height .Height) -}}
+          {{- $lead = .Crop (printf "%dx%d Center q90" $width $height) -}}
+        {{- end -}}
       {{- end -}}
     {{- end -}}
   {{- end -}}
