@@ -36,7 +36,7 @@ The prefix is used to quickly differentiate between uncompressed (0x04) and comp
 
 ## ECDSA Key Format for DNSKEY
 
-When used in DNSKEY records, ECDSA public keys are given in uncompressed form. References to some of the relevant RFCs are given below. Practically, this means that the DNSSEC public keys for juniperspring.xyz should each be $32*2=64$ bytes long when no prefix is used. These keys are always *exactly* 64 bytes long, probably because the RFCs strictly specify uncompressed form (i.e., a prefix would be redundant) and because small DNS records are desirable.
+When used in DNSKEY records, ECDSA public keys are given in uncompressed form. References to some of the relevant RFCs are given below. Practically, this means that the DNSSEC public keys for juniperspring.xyz should each be $$32*2=64$$ bytes long when no prefix is used. These keys are always *exactly* 64 bytes long, probably because the RFCs strictly specify uncompressed form (i.e., a prefix would be redundant) and because small DNS records are desirable.
 
 The RFC on DNSSEC records (RFC4034[^4]) describes the DNSKEY Public Key Field briefly:
 > The Public Key Field holds the public key material. The format depends on the algorithm of the key being stored and is described in separate documents.
