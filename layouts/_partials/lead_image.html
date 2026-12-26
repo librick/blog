@@ -1,8 +1,13 @@
-{{- $_ := .Content -}}
 {{- $lead := "" -}}
-{{- with .Store.Get "leadImage" -}}
-  {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
-    {{- $lead = . -}}
+{{- with findRESubmatch `^!\[[^\]]*\]\(([^)\s]+)` (strings.TrimSpace .RawContent) 1 -}}
+  {{- $u := urls.Parse (index . 0 1) -}}
+  {{- if not (or $u.IsAbs $u.RawQuery $u.Fragment) -}}
+    {{- $path := strings.TrimPrefix "./" $u.Path -}}
+    {{- with or ($.Resources.Get $path) (resources.Get $path) -}}
+      {{- if in (slice "jpeg" "png") .MediaType.SubType -}}
+        {{- $lead = . -}}
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
 {{- return $lead -}}
