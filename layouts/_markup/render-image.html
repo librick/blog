@@ -10,6 +10,8 @@
 {{- partial "linked_image.html" (dict "path" $path "page" .PageInner "alt" .Text "title" .Title "loading" "lazy") -}}
 {{- else -}}
 {{- $src := $u.String -}}
+{{- $width := "" -}}
+{{- $height := "" -}}
 {{- if not $u.IsAbs -}}
   {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
     {{- $src = .RelPermalink -}}
@@ -19,9 +21,15 @@
     {{- with $u.Fragment -}}
       {{- $src = printf "%s#%s" $src . -}}
     {{- end -}}
+    {{- if eq .MediaType.Type "image/svg+xml" -}}
+      {{- with findRESubmatch `<svg\b[^>]*?\sviewBox="\s*[-\d.]+[\s,]+[-\d.]+[\s,]+([\d.]+)[\s,]+([\d.]+)\s*"` .Content 1 -}}
+        {{- $width = index . 0 1 | float | math.Round | int | string -}}
+        {{- $height = index . 0 2 | float | math.Round | int | string -}}
+      {{- end -}}
+    {{- end -}}
   {{- end -}}
 {{- end -}}
-{{- $attributes := merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy") -}}
+{{- $attributes := merge .Attributes (dict "alt" .Text "src" $src "title" (.Title | transform.HTMLEscape) "loading" "lazy" "width" $width "height" $height) -}}
 <img
   {{- range $k, $v := $attributes -}}
     {{- if $v -}}
