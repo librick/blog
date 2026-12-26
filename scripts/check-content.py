@@ -57,7 +57,7 @@ KEBAB_CASE_FILE_NAME_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+"
 SPACED_HYPHEN_PATTERN = re.compile(r"\s-+\s")
 SPACED_EN_DASH_PATTERN = re.compile("\\s\u2013+\\s")
 EM_DASH = "\u2014"
-MATH_PATTERN = re.compile(r"\$\$.+?\$\$|\$(?=\S)[^$\n]*?(?<=\S)\$(?!\d)")
+MATH_PATTERN = re.compile(r"\$\$.+?\$\$")
 URL_PATTERN = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://\S*")
 SHORTCODE_PATTERN = re.compile(r"\{\{[<%].*?[>%]\}\}")
 CANDIDATE_WORD_PATTERN = re.compile(r"[\w'.-]+")
