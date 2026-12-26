@@ -3,7 +3,7 @@ title: "Bidirectional Authentication with TOTP"
 date: 2023-01-21
 description: "Authentication is a two-way street"
 tags: ["MFA", "Security", "TOTP", "Cryptography"]
-imageCredit: "Image sourced from [Wikimedia](https://commons.wikimedia.org/wiki/File:Berlin_-_Mengenlehreuhr_am_Europa-Center.jpg), attributed according to the Creative Commons Attribution 2.0 Generic license."
+imageCredit: "Photo by [Fred Romero](https://www.flickr.com/people/129231073@N06) on [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Berlin_-_Mengenlehreuhr_am_Europa-Center.jpg) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)"
 ---
 
 ![Mengenlehreuhr](berlin-clock.jpg "Mengenlehreuhr, Berlin")
