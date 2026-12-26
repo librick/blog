@@ -2,7 +2,7 @@
 <article class="first-entry home-info">
   <div class="bio-cols">
     {{ partial "linked_image.html" (dict "path" "images/profile.png" "widths" (slice 80 160 240) "sizes" "(max-width: 768px) 3rem, 5rem" "alt" "Profile picture" "id" "profile") }}
-    <div class="home-name">{{ .Title }}</div>
+    <h1 class="home-name">{{ .Title }}</h1>
     {{- with .Roles }}
     <ul class="home-roles" role="list">
       {{- range . }}
