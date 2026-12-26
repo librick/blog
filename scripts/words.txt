@@ -11,7 +11,6 @@ Cipriani
 Cloudflare
 codebase
 config
-Conor
 creds
 crypto
 Disqus
@@ -32,7 +31,6 @@ filesystem
 Formik
 gatekeep
 Gmail
-Grodkiewicz
 HabLab
 Hackaday
 hacky
@@ -105,7 +103,6 @@ toolchain
 tradeoffs
 unmoored
 unobvious
-Unsplash
 untethered
 untrusted
 Verisign
