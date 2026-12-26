@@ -37,6 +37,7 @@ params:
     ShowToc: true
     ShowCodeCopyButtons: true
     hideSummary: true
+    ShowFullTextinRSS: true
     defaultTheme: dark
     responsiveImages:
         widths: [480, 720, 1080, 1440]
