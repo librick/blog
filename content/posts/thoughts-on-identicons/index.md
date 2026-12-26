@@ -5,6 +5,8 @@ description: "Telling computers apart by making them look like people"
 tags: ["Identicon", "SSH", "AI", "DALL-E", "Fingerprint"]
 ---
 
+![SSH randomart pattern](ssh-randomart.png)
+
 While playing around with SSH and Git, I reflected on how SSH's key fingerprints are essentially an early form of identicon:
 
 ```plaintext
