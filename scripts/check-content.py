@@ -53,6 +53,7 @@ ABSOLUTE_INTERNAL_URL_PATTERN = re.compile(
     r"https?://(?:www\.)?juniperspring\.org(?:[/?#]|$)", re.IGNORECASE
 )
 ROOT_RELATIVE_URL_PATTERN = re.compile(r"/(?!/)")
+KEBAB_CASE_FILE_NAME_PATTERN = re.compile(r"[a-z0-9]+(?:-[a-z0-9]+)*\.[a-z0-9]+")
 SPACED_HYPHEN_PATTERN = re.compile(r"\s-+\s")
 SPACED_EN_DASH_PATTERN = re.compile("\\s\u2013+\\s")
 EM_DASH = "\u2014"
@@ -455,6 +456,19 @@ def forbid_svg_as_first_image(tokens):
             path = urllib.parse.urlsplit(child.attrs.get("src", "")).path
             return [line] if path.lower().endswith(".svg") else []
     return []
+
+
+@rule
+def require_kebab_case_image_file_names(tokens):
+    lines = []
+    for child, line in inline_children(tokens):
+        if child.type != "image":
+            continue
+        url = urllib.parse.urlsplit(child.attrs.get("src", ""))
+        file_name = url.path.rsplit("/", 1)[-1]
+        if not url.scheme and not url.netloc and not KEBAB_CASE_FILE_NAME_PATTERN.fullmatch(file_name):
+            lines.append(line)
+    return lines
 
 
 @rule
