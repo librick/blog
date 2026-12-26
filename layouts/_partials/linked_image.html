@@ -32,7 +32,6 @@
 {{- end -}}
 <a href="{{ .RelPermalink }}"><img
   {{- with $params.id }} id="{{ . }}"{{ end }} srcset="{{ delimit $srcset ", " }}" sizes="{{ $params.sizes | default site.Params.responsiveImages.sizes }}" src="{{ $display.RelPermalink }}" width="{{ $display.Width }}" height="{{ $display.Height }}" alt="{{ $params.alt }}"
-  {{- with $params.title }} title="{{ . }}"{{ end }}
   {{- with $params.loading }} loading="{{ . }}"{{ end }} style="{{ $style | safeCSS }}"></a>
 {{- else }}
 {{- errorf "missing image: %s" $params.path }}

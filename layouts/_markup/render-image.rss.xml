@@ -25,7 +25,6 @@
 {{- end -}}
 <img src="{{ $src }}" alt="{{ .Text }}"
   {{- with $width }} width="{{ . }}"{{ end }}
-  {{- with $height }} height="{{ . }}"{{ end }}
-  {{- with .Title }} title="{{ . }}"{{ end }}>
+  {{- with $height }} height="{{ . }}"{{ end }}>
 {{- if .IsBlock }}</p>
 {{ end -}}
