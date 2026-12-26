@@ -1,7 +1,7 @@
 ---
 title: "Using the Ethereum Name Service"
 date: 2023-06-07
-description: "Support my work"
+description: "Registering juniperspring.eth with the Ethereum Name Service (ENS)"
 tags: ["Security", "Cryptography", "ENS", "DNS", "Ethereum"]
 imageCredit: "Photo by [Alex Grodkiewicz](https://unsplash.com/@agdaytonphotography) on [Unsplash](https://unsplash.com/photos/a-close-up-of-a-plant-with-green-leaves-VutQDtlyflw) · Logo from [Ethereum](https://ethereum.org/)"
 ---
