@@ -1,0 +1,10 @@
+{{- if not (.Page.Store.Get "leadImageSeen") -}}
+  {{- .Page.Store.Set "leadImageSeen" true -}}
+  {{- $u := urls.Parse .Destination -}}
+  {{- $path := strings.TrimPrefix "./" $u.Path -}}
+  {{- if not $u.IsAbs -}}
+    {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+      {{- $.Page.Store.Set "leadImage" . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

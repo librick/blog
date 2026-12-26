@@ -1,22 +1,5 @@
-{{- $lead := .Resources.GetMatch "*feature*" -}}
-{{- if not $lead }}{{ $lead = .Resources.GetMatch "{*cover*,*thumbnail*}" }}{{ end -}}
-{{- if not $lead }}{{ $lead = .Store.Get "feedLeadImage" }}{{ end -}}
 {{- $thumbnail := "" -}}
-{{- with $lead -}}
-  {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
-    {{- $width := site.Params.feedThumbnail.width -}}
-    {{- $height := site.Params.feedThumbnail.height -}}
-    {{- $fitted := "" -}}
-    {{- if gt (mul .Width $height) (mul .Height $width) -}}
-      {{- $fitted = .Resize (printf "%dx webp" $width) -}}
-    {{- else -}}
-      {{- $fitted = .Resize (printf "x%d webp" $height) -}}
-    {{- end -}}
-    {{- $left := div (sub $width $fitted.Width) 2 -}}
-    {{- $right := sub (sub $width $fitted.Width) $left -}}
-    {{- $top := div (sub $height $fitted.Height) 2 -}}
-    {{- $bottom := sub (sub $height $fitted.Height) $top -}}
-    {{- $thumbnail = $fitted.Filter (images.Padding $top $right $bottom $left "#00000000") -}}
-  {{- end -}}
+{{- with partial "lead_image.html" . -}}
+  {{- $thumbnail = partial "fit_and_pad.html" (dict "image" . "width" site.Params.feedThumbnail.width "height" site.Params.feedThumbnail.height) -}}
 {{- end -}}
 {{- return $thumbnail -}}

@@ -38,6 +38,10 @@ params:
     feedThumbnail:
         width: 1200
         height: 675
+    socialImage:
+        width: 1200
+        height: 630
+        background: "#1d1e20"
     ShowToc: true
     ShowCodeCopyButtons: true
     hideSummary: true

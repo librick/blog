@@ -1,3 +1,4 @@
+{{- partial "record_lead_image.html" . -}}
 {{- $u := urls.Parse .Destination -}}
 {{- $path := strings.TrimPrefix "./" $u.Path -}}
 {{- $src := $u.String -}}
@@ -6,9 +7,6 @@
 {{- if not $u.IsAbs -}}
   {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
     {{- $image := . -}}
-    {{- if not ($.Page.Store.Get "feedLeadImage") -}}
-      {{- $.Page.Store.Set "feedLeadImage" . -}}
-    {{- end -}}
     {{- if and (in (slice "jpeg" "png") .MediaType.SubType) (not (or $u.RawQuery $u.Fragment)) -}}
       {{- $feedWidth := site.Params.responsiveImages.feedWidth -}}
       {{- if gt .Width $feedWidth -}}

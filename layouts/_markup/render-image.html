@@ -1,3 +1,4 @@
+{{- partial "record_lead_image.html" . -}}
 {{- $u := urls.Parse .Destination -}}
 {{- $path := strings.TrimPrefix "./" $u.Path -}}
 {{- $processable := false -}}

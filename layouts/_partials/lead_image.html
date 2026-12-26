@@ -1,0 +1,8 @@
+{{- $_ := .Content -}}
+{{- $lead := "" -}}
+{{- with .Store.Get "leadImage" -}}
+  {{- if in (slice "jpeg" "png" "webp") .MediaType.SubType -}}
+    {{- $lead = . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $lead -}}

@@ -1,0 +1,20 @@
+{{- $image := .image -}}
+{{- $width := .width -}}
+{{- $height := .height -}}
+{{- $format := "webp" -}}
+{{- $color := "#00000000" -}}
+{{- with .background -}}
+  {{- $format = printf "jpg %s" . -}}
+  {{- $color = . -}}
+{{- end -}}
+{{- $fitted := "" -}}
+{{- if gt (mul $image.Width $height) (mul $image.Height $width) -}}
+  {{- $fitted = $image.Resize (printf "%dx %s" $width $format) -}}
+{{- else -}}
+  {{- $fitted = $image.Resize (printf "x%d %s" $height $format) -}}
+{{- end -}}
+{{- $left := div (sub $width $fitted.Width) 2 -}}
+{{- $right := sub (sub $width $fitted.Width) $left -}}
+{{- $top := div (sub $height $fitted.Height) 2 -}}
+{{- $bottom := sub (sub $height $fitted.Height) $top -}}
+{{- return $fitted.Filter (images.Padding $top $right $bottom $left $color) -}}
