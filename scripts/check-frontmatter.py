@@ -10,7 +10,15 @@ from typing import Optional
 
 DELIMITER = "---"
 FIRST_LINE = 1
-SUPPORTED_KEYS = ("title", "date", "description", "tags", "ShowToc", "draft")
+SUPPORTED_KEYS = (
+    "title",
+    "date",
+    "description",
+    "tags",
+    "imageCredit",
+    "ShowToc",
+    "draft",
+)
 
 KEY_PATTERN = re.compile(r"([A-Za-z_][A-Za-z0-9_-]*)([ \t]*):(.*)")
 DOUBLE_QUOTED_PATTERN = re.compile(r'"(?:[^"\\]|\\.)*"')
@@ -664,6 +672,35 @@ def forbid_tags_items_escape_sequences(frontmatter):
     return lines_where_tags_items(
         frontmatter,
         lambda items: any(is_double_quoted(item) and "\\" in item for item in items),
+    )
+
+
+@rule
+def require_image_credit_is_double_quoted(frontmatter):
+    return lines_where_value(
+        frontmatter, "imageCredit", lambda value: not is_double_quoted(value)
+    )
+
+
+@rule
+def require_image_credit_is_not_empty(frontmatter):
+    return lines_where_text(frontmatter, "imageCredit", lambda text: text == "")
+
+
+@rule
+def forbid_image_credit_leading_whitespace(frontmatter):
+    return lines_where_text(frontmatter, "imageCredit", has_leading_whitespace)
+
+
+@rule
+def forbid_image_credit_trailing_whitespace(frontmatter):
+    return lines_where_text(frontmatter, "imageCredit", has_trailing_whitespace)
+
+
+@rule
+def forbid_image_credit_escape_sequences_other_than_quote_and_backslash(frontmatter):
+    return lines_where_double_quoted_text(
+        frontmatter, "imageCredit", lambda text: has_escape_other_than(text, '"\\')
     )
 
 
