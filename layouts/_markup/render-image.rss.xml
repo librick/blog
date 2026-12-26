@@ -1,3 +1,5 @@
+{{- $credit := partial "image_credit.html" . -}}
+{{- if $credit }}<figure>{{ else if .IsBlock }}<p>{{ end -}}
 {{- $lead := "" -}}
 {{- if eq .Ordinal 0 }}{{ $lead = partial "feed_lead_image.html" .Page }}{{ end -}}
 {{- $u := urls.Parse .Destination -}}
@@ -26,3 +28,6 @@
   {{- with $width }} width="{{ . }}"{{ end }}
   {{- with $height }} height="{{ . }}"{{ end }}
   {{- with .Title }} title="{{ . }}"{{ end }}>
+{{- if $credit }}<figcaption>{{ $credit }}</figcaption></figure>
+{{ else if .IsBlock }}</p>
+{{ end -}}

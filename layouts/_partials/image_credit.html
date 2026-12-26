@@ -1,0 +1,5 @@
+{{- $credit := "" -}}
+{{- if and .IsBlock (eq .Ordinal 0) .Page.Params.imageCredit (partial "lead_image.html" .Page) -}}
+  {{- $credit = .Page.RenderString (dict "display" "block") .Page.Params.imageCredit -}}
+{{- end -}}
+{{- return $credit -}}

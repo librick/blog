@@ -16,6 +16,9 @@ related:
           weight: 100
 
 markup:
+    goldmark:
+        parser:
+            wrapStandAloneImageWithinParagraph: false
     highlight:
         noClasses: false
 
