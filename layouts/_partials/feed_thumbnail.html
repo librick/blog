@@ -1,5 +1,5 @@
 {{- $thumbnail := "" -}}
 {{- with partial "lead_image.html" . -}}
-  {{- $thumbnail = partial "fit_and_pad.html" (dict "image" . "width" site.Params.feedThumbnail.width "height" site.Params.feedThumbnail.height) -}}
+  {{- $thumbnail = partial "feed_image.html" . -}}
 {{- end -}}
 {{- return $thumbnail -}}

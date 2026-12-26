@@ -35,9 +35,6 @@ params:
     description: "Personal blog of Eric McDonald. Notes on software engineering and security research."
     images: ["og-card.png"]
     feedIcon: "images/feed-icon.png"
-    feedThumbnail:
-        width: 1200
-        height: 675
     socialImage:
         width: 1200
         height: 630

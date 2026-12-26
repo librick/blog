@@ -2,7 +2,7 @@
   {{- .Page.Store.Set "leadImageSeen" true -}}
   {{- $u := urls.Parse .Destination -}}
   {{- $path := strings.TrimPrefix "./" $u.Path -}}
-  {{- if not $u.IsAbs -}}
+  {{- if not (or $u.IsAbs $u.RawQuery $u.Fragment) -}}
     {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
       {{- $.Page.Store.Set "leadImage" . -}}
     {{- end -}}

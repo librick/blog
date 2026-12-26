@@ -1,0 +1,6 @@
+{{- $image := . -}}
+{{- $feedWidth := site.Params.responsiveImages.feedWidth -}}
+{{- if and (in (slice "jpeg" "png") .MediaType.SubType) (gt .Width $feedWidth) -}}
+  {{- $image = .Process (printf "resize %dx webp" $feedWidth) -}}
+{{- end -}}
+{{- return $image -}}

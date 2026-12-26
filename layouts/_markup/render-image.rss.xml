@@ -8,10 +8,7 @@
   {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
     {{- $image := . -}}
     {{- if and (in (slice "jpeg" "png") .MediaType.SubType) (not (or $u.RawQuery $u.Fragment)) -}}
-      {{- $feedWidth := site.Params.responsiveImages.feedWidth -}}
-      {{- if gt .Width $feedWidth -}}
-        {{- $image = .Process (printf "resize %dx webp" $feedWidth) -}}
-      {{- end -}}
+      {{- $image = partial "feed_image.html" . -}}
       {{- $width = $image.Width -}}
       {{- $height = $image.Height -}}
     {{- end -}}
