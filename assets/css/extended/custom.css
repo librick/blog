@@ -109,6 +109,10 @@
 	outline-offset: 2px;
 }
 
+.anchor::before {
+	content: "#";
+}
+
 .share-row {
 	display: flex;
 	flex-wrap: wrap;
