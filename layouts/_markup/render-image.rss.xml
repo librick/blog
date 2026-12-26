@@ -1,0 +1,29 @@
+{{- $u := urls.Parse .Destination -}}
+{{- $path := strings.TrimPrefix "./" $u.Path -}}
+{{- $src := $u.String -}}
+{{- $width := 0 -}}
+{{- $height := 0 -}}
+{{- if not $u.IsAbs -}}
+  {{- with or (.PageInner.Resources.Get $path) (resources.Get $path) -}}
+    {{- $image := . -}}
+    {{- if and (in (slice "jpeg" "png") .MediaType.SubType) (not (or $u.RawQuery $u.Fragment)) -}}
+      {{- $feedWidth := site.Params.responsiveImages.feedWidth -}}
+      {{- if gt .Width $feedWidth -}}
+        {{- $image = .Process (printf "resize %dx webp" $feedWidth) -}}
+      {{- end -}}
+      {{- $width = $image.Width -}}
+      {{- $height = $image.Height -}}
+    {{- end -}}
+    {{- $src = $image.Permalink -}}
+    {{- with $u.RawQuery -}}
+      {{- $src = printf "%s?%s" $src . -}}
+    {{- end -}}
+    {{- with $u.Fragment -}}
+      {{- $src = printf "%s#%s" $src . -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+<img src="{{ $src }}" alt="{{ .Text }}"
+  {{- with $width }} width="{{ . }}"{{ end }}
+  {{- with $height }} height="{{ . }}"{{ end }}
+  {{- with .Title }} title="{{ . }}"{{ end }}>
