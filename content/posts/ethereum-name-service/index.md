@@ -4,6 +4,11 @@ date: 2023-06-07
 description: "Support my work"
 tags: ["Security", "Cryptography", "ENS", "DNS", "Ethereum"]
 ---
+![Ethereum logo over green leaves](ethereum-logo-with-leaves.png)
+Leaves photo by [Alex Grodkiewicz](https://unsplash.com/@agdaytonphotography) on [Unsplash](https://unsplash.com/photos/a-close-up-of-a-plant-with-green-leaves-VutQDtlyflw),
+modified and used under the [Unsplash License](https://unsplash.com/license).
+Ethereum logo sourced from [Ethereum](https://ethereum.org/).
+
 I've registered `juniperspring.eth` via the Ethereum Name Service (ENS).
 You can view the entry through the ENS web app: [https://app.ens.domains/juniperspring.eth](https://app.ens.domains/juniperspring.eth).
 
