@@ -6,6 +6,11 @@ tags: ["Personal", "Security", "Cryptography"]
 ShowToc: false
 ---
 
+![Keybase logo half-submerged in the ocean](keybase-logo-adrift.png "Adrift from Keybase")
+Ocean photo by [Conor Sexton](https://unsplash.com/@conorsexton) on [Unsplash](https://unsplash.com/photos/body-of-water-during-daytime-hRemch0ZDwI),
+modified and used under the [Unsplash License](https://unsplash.com/license).
+Keybase logo sourced from [Keybase](https://keybase.io/).
+
 ## Keybase
 
 I locked myself out of Keybase 🦝
