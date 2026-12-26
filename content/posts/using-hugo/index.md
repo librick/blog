@@ -1,7 +1,7 @@
 ---
 title: "Goodbye Gatsby, Hello Hugo"
 date: 2023-05-30
-description: "Migrating the blog from Gatsby to Hugo"
+description: "Why I migrated my blog from Gatsby to Hugo"
 tags: ["Blog", "Continuous Integration", "Node.js", "Hugo", "Gatsby"]
 ---
 ![Hugo logo](hugo-logo.png)
