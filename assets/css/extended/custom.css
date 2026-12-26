@@ -23,6 +23,7 @@
 	--link-underline: #c6c7cb;
 	--control-border: #d5d6da;
 	--text-faint: #a4a5a9;
+	--text-muted: #767676;
 	--accent: #5b4bb5;
 	--accent-tint: #efecfb;
 	--accent-tap: rgba(91, 75, 181, 0.15);
@@ -33,6 +34,7 @@
 	--link-underline: #55565a;
 	--control-border: #3d3e44;
 	--text-faint: #6b6c70;
+	--text-muted: #858585;
 	--accent: #c3b9f7;
 	--accent-tint: #2b2a38;
 	--accent-tap: rgba(195, 185, 247, 0.15);
@@ -533,6 +535,11 @@ div.bio-cols img#profile {
 
 .post-content a {
 	color: var(--accent);
+}
+
+.md-content figure > figcaption > p {
+	font-size: 13px;
+	color: var(--text-muted);
 }
 
 .md-content figcaption a:not(.anchor) {
