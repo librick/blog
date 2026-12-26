@@ -17,3 +17,9 @@
   ],
 });"></script>
 {{- end }}
+{{- if and .IsPage (eq .Type "posts") (ne .Params.disableShare true) }}
+<script>
+if (navigator.clipboard && navigator.clipboard.writeText) document.documentElement.classList.add("can-copy");
+if (navigator.share) document.documentElement.classList.add("can-share");
+</script>
+{{- end }}

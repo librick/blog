@@ -10,9 +10,8 @@
   const shareButton = row.querySelector(".share-native");
   const status = row.querySelector(".share-status");
 
-  if (navigator.clipboard && navigator.clipboard.writeText) {
+  if (document.documentElement.classList.contains("can-copy")) {
     let resetTimer;
-    copyButton.hidden = false;
     copyButton.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(url);
@@ -29,8 +28,7 @@
     });
   }
 
-  if (navigator.share) {
-    shareButton.hidden = false;
+  if (document.documentElement.classList.contains("can-share")) {
     shareButton.addEventListener("click", async () => {
       try {
         await navigator.share({ title, url });
