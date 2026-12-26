@@ -1,5 +1,5 @@
 {{- $credit := partial "image_credit.html" . -}}
-{{- if $credit }}<figure>{{ else if .IsBlock }}<p>{{ end -}}
+{{- if .IsBlock }}<p>{{ end -}}
 {{- $u := urls.Parse .Destination -}}
 {{- $path := strings.TrimPrefix "./" $u.Path -}}
 {{- $processable := false -}}
@@ -39,6 +39,6 @@
     {{- end -}}
   {{- end -}}>
 {{- end -}}
-{{- if $credit }}<figcaption>{{ $credit }}</figcaption></figure>
-{{ else if .IsBlock }}</p>
+{{- with $credit }}<small>{{ . }}</small>{{ end -}}
+{{- if .IsBlock }}</p>
 {{ end -}}

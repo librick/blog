@@ -76,7 +76,7 @@
 
 .link,
 .post-toc a,
-.md-content figcaption a:not(.anchor) {
+.md-content small a:not(.anchor) {
 	text-decoration: underline;
 	text-decoration-color: var(--link-underline);
 	text-underline-offset: 3px;
@@ -104,14 +104,14 @@
 .link:focus-visible,
 .post-toc a:hover,
 .post-toc a:focus-visible,
-.md-content figcaption a:not(.anchor):hover,
-.md-content figcaption a:not(.anchor):focus-visible {
+.md-content small a:not(.anchor):hover,
+.md-content small a:not(.anchor):focus-visible {
 	text-decoration-color: var(--accent);
 }
 
 .link:focus-visible,
 .post-toc a:focus-visible,
-.md-content figcaption a:not(.anchor):focus-visible {
+.md-content small a:not(.anchor):focus-visible {
 	outline-offset: 2px;
 }
 
@@ -537,12 +537,13 @@ div.bio-cols img#profile {
 	color: var(--accent);
 }
 
-.md-content figure > figcaption > p {
+.md-content small {
+	display: block;
 	font-size: 13px;
 	color: var(--text-muted);
 }
 
-.md-content figcaption a:not(.anchor) {
+.md-content small a:not(.anchor) {
 	color: inherit;
 }
 
