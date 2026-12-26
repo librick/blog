@@ -7,7 +7,7 @@ imageCredit: "Photo by [Conor Sexton](https://unsplash.com/@conorsexton) on [Uns
 ShowToc: false
 ---
 
-![Keybase logo half-submerged in the ocean](keybase-logo-adrift.png "Adrift from Keybase")
+![Keybase logo half-submerged in the ocean](keybase-logo-adrift.png)
 
 ## Keybase
 

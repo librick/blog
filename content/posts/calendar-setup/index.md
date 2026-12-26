@@ -124,7 +124,7 @@ Once you've restarted Home Assistant, go to the Google Calendar Integration page
 
 When I do this on my end, I see a nice dropdown:
 
-![Multiple Google calendars in Home Assistant](multiple-google-calendars-in-home-assistant.png "Multiple Google calendars in Home Assistant")
+![Multiple Google calendars in Home Assistant](multiple-google-calendars-in-home-assistant.png)
 
 **I only see a dropdown on this page when the `items` array in `/config/.storage/application_credentials` has more than one item in it.**
 
