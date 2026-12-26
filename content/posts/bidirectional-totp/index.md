@@ -5,7 +5,7 @@ description: "Authentication is a two-way street"
 tags: ["MFA", "Security", "TOTP", "Cryptography"]
 ---
 
-![Mengenlehreuhr](berlin-clock.jpg "Mengenlehreuhr, Berlin")
+![Mengenlehreuhr, Berlin](berlin-clock.jpg)
 
 ## Motivation
 
