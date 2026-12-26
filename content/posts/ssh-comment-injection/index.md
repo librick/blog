@@ -4,7 +4,7 @@ date: 2022-09-20
 description: "Stored XSS through SSH public key comments in OpenWrt's LuCI web interface (CVE-2022-41435)"
 tags: ["Security", "SSH", "OpenWrt", "Dropbear", "OpenSSH", "FIDO", "Cryptography"]
 ---
-![WRT3200ACM router motherboard](linksys_wrt3200acm_board_top_complete.jpg "WRT3200ACM router motherboard")
+![WRT3200ACM router motherboard](linksys-wrt3200acm-board-top-complete.jpg "WRT3200ACM router motherboard")
 
 
 OpenWrt is open source router and Wi-Fi access point software. LuCI is the web-based configuration interface for OpenWrt; one of its features is the ability to import SSH keys. Instead of OpenSSH, OpenWrt uses Dropbear, an SSH server implementation optimized for embedded systems[^1].
