@@ -4,7 +4,7 @@ date: 2023-05-30
 description: "Migrating the blog from Gatsby to Hugo"
 tags: ["Blog", "Continuous Integration", "Node.js", "Hugo", "Gatsby"]
 ---
-![Hugo](hugo-logo-wide.png "Switching to Hugo from Gatsby")
+![Hugo](hugo-logo.png "Switching to Hugo from Gatsby")
 
 ## I Switched to Hugo
 
