@@ -34,6 +34,7 @@ params:
     author: "Eric McDonald"
     description: "Personal blog of Eric McDonald. Notes on software engineering and security research."
     images: ["og-card.png"]
+    feedIcon: "images/feed-icon.png"
     ShowToc: true
     ShowCodeCopyButtons: true
     hideSummary: true
