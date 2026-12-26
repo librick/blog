@@ -1,5 +1,5 @@
 {{- $thumbnail := "" -}}
-{{- with partial "lead_image.html" . -}}
+{{- with partial "feed_lead_image.html" . -}}
   {{- $thumbnail = partial "feed_image.html" . -}}
 {{- end -}}
 {{- return $thumbnail -}}
