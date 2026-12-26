@@ -3,13 +3,11 @@ title: "Locked Out of Keybase"
 date: 2022-10-27
 description: "How I locked myself out"
 tags: ["Personal", "Security", "Cryptography"]
+imageCredit: "Ocean photo by [Conor Sexton](https://unsplash.com/@conorsexton) on [Unsplash](https://unsplash.com/photos/body-of-water-during-daytime-hRemch0ZDwI), modified and used under the [Unsplash License](https://unsplash.com/license). Keybase logo sourced from [Keybase](https://keybase.io/)."
 ShowToc: false
 ---
 
 ![Keybase logo half-submerged in the ocean](keybase-logo-adrift.png "Adrift from Keybase")
-Ocean photo by [Conor Sexton](https://unsplash.com/@conorsexton) on [Unsplash](https://unsplash.com/photos/body-of-water-during-daytime-hRemch0ZDwI),
-modified and used under the [Unsplash License](https://unsplash.com/license).
-Keybase logo sourced from [Keybase](https://keybase.io/).
 
 ## Keybase
 
