@@ -1,7 +1,7 @@
 ---
 title: "Locked Out of Keybase"
 date: 2022-10-27
-description: "How I locked myself out"
+description: "How to permanently lock yourself out of your Keybase account with two CLI commands"
 tags: ["Personal", "Security", "Cryptography"]
 imageCredit: "Photo by [Conor Sexton](https://unsplash.com/@conorsexton) on [Unsplash](https://unsplash.com/photos/body-of-water-during-daytime-hRemch0ZDwI) · Logo from [Keybase](https://keybase.io/)"
 ShowToc: false
