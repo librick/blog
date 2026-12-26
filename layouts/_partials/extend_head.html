@@ -13,20 +13,11 @@ function clearImagePlaceholder(event) {
 document.addEventListener("load", clearImagePlaceholder, true);
 document.addEventListener("error", clearImagePlaceholder, true);
 </script>
-{{- if and .IsPage (strings.Contains .RawContent "$$") }}
-
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.css"
-  integrity="sha384-3UiQGuEI4TTMaFmGIZumfRPtfKQ3trwQE2JgosJxCnGmQpL/lJdjpcHkaaFwHlcI" crossorigin="anonymous">
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.js"
-  integrity="sha384-G0zcxDFp5LWZtDuRMnBkk3EphCK1lhEf4UEyEM693ka574TZGwo4IWwS6QLzM/2t"
-  crossorigin="anonymous"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/contrib/auto-render.min.js"
-  integrity="sha384-+VBxd3r6XgURycqtZ117nYw44OOcIax56Z4dCRWbxyPt0Koah1uHoK0o4+/RRE05" crossorigin="anonymous" onload="renderMathInElement(document.body, {
-  delimiters: [
-    {left: '$$', right: '$$', display: false},
-    {left: '$', right: '$', display: false},
-  ],
-});"></script>
+{{- $noop := .WordCount }}
+{{- if .Store.Get "hasMath" }}
+{{- with resources.Get "katex/katex.min.css" | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+{{- end }}
 {{- end }}
 {{- if and .IsPage (eq .Type "posts") (ne .Params.disableShare true) }}
 <script>

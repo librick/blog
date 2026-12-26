@@ -1,0 +1,8 @@
+{{- with try (transform.ToMath .Inner (dict "output" "htmlAndMathml" "displayMode" (eq .Type "block"))) -}}
+  {{- with .Err -}}
+    {{- errorf "failed to render math: %s: %s" . $.Position -}}
+  {{- else -}}
+    {{- .Value -}}
+    {{- $.Page.Store.Set "hasMath" true -}}
+  {{- end -}}
+{{- end -}}

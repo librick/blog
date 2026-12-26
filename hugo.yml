@@ -17,6 +17,12 @@ related:
 
 markup:
     goldmark:
+        extensions:
+            passthrough:
+                enable: true
+                delimiters:
+                    inline:
+                        - ['$$', '$$']
         parser:
             wrapStandAloneImageWithinParagraph: false
     highlight:

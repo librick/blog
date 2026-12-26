@@ -1,0 +1,8 @@
+{{- with try (transform.ToMath .Inner (dict "output" "mathml" "displayMode" (eq .Type "block"))) -}}
+  {{- with .Err -}}
+    {{- errorf "failed to render math: %s: %s" . $.Position -}}
+  {{- else -}}
+    {{- $math := index (findRE `(?s)<math\b.*</math>` .Value 1) 0 -}}
+    {{- replaceRE `<annotation encoding="application/x-tex">[^<]*</annotation>` "" $math | safeHTML -}}
+  {{- end -}}
+{{- end -}}
