@@ -1,7 +1,7 @@
 ---
 title: "Bidirectional Authentication with TOTP"
 date: 2023-01-21
-description: "Authentication is a two-way street"
+description: "Authentication is a two-way street: making TOTP more resistant to phishing by requiring websites to authenticate to users"
 tags: ["MFA", "Security", "TOTP", "Cryptography"]
 ---
 
