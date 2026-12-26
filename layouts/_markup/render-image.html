@@ -39,6 +39,7 @@
     {{- end -}}
   {{- end -}}>
 {{- end -}}
+{{- with .Text }}<small aria-hidden="true">{{ . }}</small>{{ end -}}
 {{- with $credit }}<small>{{ . }}</small>{{ end -}}
 {{- if .IsBlock }}</p>
 {{ end -}}

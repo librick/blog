@@ -537,10 +537,18 @@ div.bio-cols img#profile {
 	color: var(--accent);
 }
 
+.md-content img {
+	margin-bottom: 0.5rem;
+}
+
 .md-content small {
 	display: block;
 	font-size: 13px;
 	color: var(--text-muted);
+}
+
+.md-content small:last-of-type {
+	margin-bottom: 1rem;
 }
 
 .md-content small a:not(.anchor) {
