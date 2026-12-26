@@ -450,6 +450,15 @@ def forbid_em_dashes_in_headings(tokens):
 
 
 @rule
+def forbid_image_titles(tokens):
+    return [
+        line
+        for child, line in inline_children(tokens)
+        if child.type == "image" and child.attrs.get("title")
+    ]
+
+
+@rule
 def forbid_svg_as_first_image(tokens):
     for child, line in inline_children(tokens):
         if child.type == "image":
