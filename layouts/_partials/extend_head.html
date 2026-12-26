@@ -2,6 +2,17 @@
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
 <link rel="manifest" href="/site.webmanifest">
 <link rel="preload" href="/fonts/AveriaLibre-Bold-Logo.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+document.documentElement.classList.add("js");
+function clearImagePlaceholder(event) {
+  if (event.target.tagName === "IMG") {
+    event.target.style.removeProperty("background");
+    event.target.style.removeProperty("color");
+  }
+}
+document.addEventListener("load", clearImagePlaceholder, true);
+document.addEventListener("error", clearImagePlaceholder, true);
+</script>
 {{- if and .IsPage (strings.Contains .RawContent "$$") }}
 
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.7/dist/katex.min.css"

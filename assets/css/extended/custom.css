@@ -133,6 +133,11 @@
 	transition: border-color 120ms ease, color 120ms ease;
 }
 
+html:not(.js) img {
+	background: none !important;
+	color: inherit !important;
+}
+
 html:not(.can-copy) .share-copy,
 html:not(.can-share) .share-native {
 	display: none;
