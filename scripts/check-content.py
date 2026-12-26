@@ -5,6 +5,7 @@ import functools
 import os
 import re
 import sys
+import urllib.parse
 import zipfile
 
 VENDORED_WHEEL_PATHS = [
@@ -445,6 +446,15 @@ def forbid_spaced_en_dashes_in_headings(tokens):
 @rule
 def forbid_em_dashes_in_headings(tokens):
     return [line for text, line in heading_texts(tokens) if EM_DASH in text]
+
+
+@rule
+def forbid_svg_as_first_image(tokens):
+    for child, line in inline_children(tokens):
+        if child.type == "image":
+            path = urllib.parse.urlsplit(child.attrs.get("src", "")).path
+            return [line] if path.lower().endswith(".svg") else []
+    return []
 
 
 @rule
