@@ -5,6 +5,7 @@ import datetime
 import os
 import re
 import sys
+import urllib.parse
 from dataclasses import dataclass
 from typing import Optional
 
@@ -24,6 +25,11 @@ KEY_PATTERN = re.compile(r"([A-Za-z_][A-Za-z0-9_-]*)([ \t]*):(.*)")
 DOUBLE_QUOTED_PATTERN = re.compile(r'"(?:[^"\\]|\\.)*"')
 ESCAPE_PATTERN = re.compile(r"\\(.)")
 DATE_PATTERN = re.compile(r"([0-9]{4})-([0-9]{2})-([0-9]{2})")
+LEAD_IMAGE_PATTERN = re.compile(r"!\[[^\]]*\]\(([^)\s]+)")
+STANDALONE_IMAGE_PATTERN = re.compile(
+    r"!\[[^\]]*\]\([^)\s]+(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?\s*\)[ \t]*(?:\n[ \t]*\n|\n?$)"
+)
+LEAD_IMAGE_EXTENSIONS = (".jpeg", ".jpg", ".png")
 
 TITLE_WORD_PUNCTUATION = ",;:!?()[]\"'“”‘’"
 CHICAGO_LOWERCASE_WORDS = (
@@ -129,6 +135,7 @@ class Entry:
 class Frontmatter:
     has_block: bool
     entries: tuple
+    body: str
 
 
 @dataclass(frozen=True)
@@ -159,12 +166,12 @@ def read_entry(line_number, text):
 def read_frontmatter(text):
     lines = text.split("\n")
     if lines[0] != DELIMITER or DELIMITER not in lines[1:]:
-        return Frontmatter(False, ())
+        return Frontmatter(False, (), text)
     closing_index = lines.index(DELIMITER, 1)
     entries = tuple(
         read_entry(index + 1, lines[index]) for index in range(1, closing_index)
     )
-    return Frontmatter(True, entries)
+    return Frontmatter(True, entries, "\n".join(lines[closing_index + 1 :]))
 
 
 def entries_with_key(frontmatter, key):
@@ -223,6 +230,26 @@ def has_leading_whitespace(text):
 
 def has_trailing_whitespace(text):
     return text[-1:].isspace()
+
+
+def has_lead_image(body):
+    match = LEAD_IMAGE_PATTERN.match(body.strip())
+    if match is None:
+        return False
+    url = urllib.parse.urlsplit(match.group(1))
+    if url.scheme or url.netloc or url.query or url.fragment:
+        return False
+    return url.path.lower().endswith(LEAD_IMAGE_EXTENSIONS)
+
+
+def has_standalone_first_block_image(body):
+    return STANDALONE_IMAGE_PATTERN.match(body.strip()) is not None
+
+
+def lines_where_image_credit_and(frontmatter, is_violation):
+    if not is_violation(frontmatter.body):
+        return []
+    return [entry.line_number for entry in entries_with_key(frontmatter, "imageCredit")]
 
 
 def has_escape_other_than(text, allowed_characters):
@@ -701,6 +728,21 @@ def forbid_image_credit_trailing_whitespace(frontmatter):
 def forbid_image_credit_escape_sequences_other_than_quote_and_backslash(frontmatter):
     return lines_where_double_quoted_text(
         frontmatter, "imageCredit", lambda text: has_escape_other_than(text, '"\\')
+    )
+
+
+@rule
+def forbid_image_credit_without_lead_image(frontmatter):
+    return lines_where_image_credit_and(
+        frontmatter, lambda body: not has_lead_image(body)
+    )
+
+
+@rule
+def forbid_image_credit_when_lead_image_shares_paragraph(frontmatter):
+    return lines_where_image_credit_and(
+        frontmatter,
+        lambda body: has_lead_image(body) and not has_standalone_first_block_image(body),
     )
 
 
