@@ -4,6 +4,8 @@ date: 2023-06-07
 description: "A look into the DNS records behind juniperspring.xyz"
 tags: ["Security", "Cryptography", "Networking", "DNS", "DNSSEC", "ENS"]
 ---
+![Glowing elliptic curve over the real numbers](elliptic-curve-over-reals.png)
+
 While playing around with the [Ethereum Name Service (ENS)](https://juniperspring.xyz/posts/ethereum-name-service/)
 and the [DNSSEC oracle](https://github.com/ensdomains/dnssec-oracle),
 I wanted to explore the DNS records of juniperspring.xyz related to DNSSEC.
